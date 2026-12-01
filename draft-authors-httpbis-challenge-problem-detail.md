@@ -29,6 +29,11 @@ informative:
   RFC8941:
   RFC9110:
   RFC9449:
+  IANA-HTTP-PROBLEM-TYPES:
+    title: "HTTP Problem Types"
+    target: "https://www.iana.org/assignments/http-problem-types"
+    author:
+      - org: IANA
   PROBLEM-HEADER: I-D.nottingham-problem-header
   PARTIAL-POST-REPLAY:
     title: "Partial POST Replay"
@@ -68,9 +73,9 @@ its own?
 
 # Proposed Problem Detail
 
-An origin that has not applied the request can send this problem detail in the
-response body as `application/problem+json` ({{RFC9457}}), or in an HTTP header
-as proposed in {{PROBLEM-HEADER}}.
+An origin that has not applied the request can send the "Challenge Required"
+problem detail (see {{iana}}) in the response body as `application/problem+json`
+({{RFC9457}}), or in an HTTP header as proposed in {{PROBLEM-HEADER}}.
 
 ~~~ json
 {
@@ -111,9 +116,10 @@ problem is resolved.
      is able to provide the request, I know it's the same client. That's the
      point of a challenge though.
 
-# IANA Considerations
+# IANA Considerations {#iana}
 
-The example problem type URI is a placeholder and could use an IANA URI.
+The example URI is a placeholder for possible registration in the IANA HTTP
+Problem Types registry {{IANA-HTTP-PROBLEM-TYPES}}.
 
 --- back
 
