@@ -1215,9 +1215,9 @@ not want to keep the request while the user solves the challenge.<a href="#secti
       <h2 id="name-proposed-problem-detail">
 <a href="#section-2" class="section-number selfRef">2. </a><a href="#name-proposed-problem-detail" class="section-name selfRef">Proposed Problem Detail</a>
       </h2>
-<p id="section-2-1">An origin that has not applied the request can send this problem detail in the
-response body as <code>application/problem+json</code> (<span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>), or in an HTTP header
-as proposed in <span>[<a href="#PROBLEM-HEADER" class="cite xref">PROBLEM-HEADER</a>]</span>.<a href="#section-2-1" class="pilcrow">¶</a></p>
+<p id="section-2-1">An origin that has not applied the request can send the "Challenge Required"
+problem detail (see <a href="#iana" class="auto internal xref">Section 5</a>) in the response body as <code>application/problem+json</code>
+(<span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>), or in an HTTP header as proposed in <span>[<a href="#PROBLEM-HEADER" class="cite xref">PROBLEM-HEADER</a>]</span>.<a href="#section-2-1" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-2-2">
 <pre>
 {
@@ -1290,12 +1290,13 @@ point of a challenge though.<a href="#section-4-1.1.2.1.1" class="pilcrow">¶</a
       </ol>
 </section>
 </div>
-<div id="iana-considerations">
+<div id="iana">
 <section id="section-5">
       <h2 id="name-iana-considerations">
 <a href="#section-5" class="section-number selfRef">5. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
       </h2>
-<p id="section-5-1">The example problem type URI is a placeholder and could use an IANA URI.<a href="#section-5-1" class="pilcrow">¶</a></p>
+<p id="section-5-1">The example URI is a placeholder for possible registration in the IANA HTTP
+Problem Types registry <span>[<a href="#IANA-HTTP-PROBLEM-TYPES" class="cite xref">IANA-HTTP-PROBLEM-TYPES</a>]</span>.<a href="#section-5-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-combined-references">
@@ -1326,6 +1327,10 @@ point of a challenge though.<a href="#section-4-1.1.2.1.1" class="pilcrow">¶</a
 <a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
+<dt id="IANA-HTTP-PROBLEM-TYPES">[IANA-HTTP-PROBLEM-TYPES]</dt>
+        <dd>
+<span class="refAuthor">IANA</span>, <span class="refTitle">"HTTP Problem Types"</span>, <span>n.d.</span>, <span>&lt;<a href="https://www.iana.org/assignments/http-problem-types">https://www.iana.org/assignments/http-problem-types</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="PARTIAL-POST-REPLAY">[PARTIAL-POST-REPLAY]</dt>
         <dd>
 <span class="refAuthor">Frindell, A.</span>, <span class="refTitle">"Partial POST Replay"</span>, <time datetime="2019-04" class="refDate">April 2019</time>, <span>&lt;<a href="https://github.com/HTTPWorkshop/workshop2019/blob/main/talks/frindell-partialpostreplay.pdf">https://github.com/HTTPWorkshop/workshop2019/blob/main/talks/frindell-partialpostreplay.pdf</a>&gt;</span>. </dd>

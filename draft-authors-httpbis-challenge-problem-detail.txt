@@ -106,9 +106,10 @@ Table of Contents
 
 2.  Proposed Problem Detail
 
-   An origin that has not applied the request can send this problem
-   detail in the response body as application/problem+json ([RFC9457]),
-   or in an HTTP header as proposed in [PROBLEM-HEADER].
+   An origin that has not applied the request can send the "Challenge
+   Required" problem detail (see Section 5) in the response body as
+   application/problem+json ([RFC9457]), or in an HTTP header as
+   proposed in [PROBLEM-HEADER].
 
    {
      "type": "https://todo.example/challenge-required",
@@ -157,8 +158,8 @@ Table of Contents
 
 5.  IANA Considerations
 
-   The example problem type URI is a placeholder and could use an IANA
-   URI.
+   The example URI is a placeholder for possible registration in the
+   IANA HTTP Problem Types registry [IANA-HTTP-PROBLEM-TYPES].
 
 6.  References
 
@@ -173,6 +174,10 @@ Table of Contents
               <https://www.rfc-editor.org/rfc/rfc9651>.
 
 6.2.  Informative References
+
+   [IANA-HTTP-PROBLEM-TYPES]
+              IANA, "HTTP Problem Types", n.d.,
+              <https://www.iana.org/assignments/http-problem-types>.
 
    [PARTIAL-POST-REPLAY]
               Frindell, A., "Partial POST Replay", April 2019,
