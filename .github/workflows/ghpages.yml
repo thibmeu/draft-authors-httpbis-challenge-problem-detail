@@ -27,7 +27,11 @@ jobs:
 
     - name: "Setup"
       id: setup
-      run: date -u "+date=%FT%T" >>"$GITHUB_OUTPUT"
+      run: |
+        date -u "+date=%FT%T" >>"$GITHUB_OUTPUT"
+        if [ -f Makefile ]; then
+          echo "initialized=true" >>"$GITHUB_OUTPUT"
+        fi
 
     - name: "Caching"
       uses: actions/cache@v5
@@ -66,7 +70,7 @@ jobs:
 
     - name: "Update GitHub Pages"
       uses: martinthomson/i-d-template@v1
-      if: ${{ github.event_name == 'push' }}
+      if: ${{ github.event_name == 'push' && steps.setup.outputs.initialized == 'true' }}
       with:
         make: gh-pages
         token: ${{ github.token }}
