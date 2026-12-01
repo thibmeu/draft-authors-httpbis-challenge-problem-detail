@@ -127,3 +127,8 @@ The example problem type URI is a placeholder and could use an IANA URI.
 4. One thing we hope for with such a header, beyond user-visible benefits
    (clients and origins), is that it would facilitate measurements and further
    improve the ecosystem.
+
+# Acknowledgments
+{:numbered="false"}
+
+TODO
