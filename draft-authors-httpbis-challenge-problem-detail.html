@@ -10,7 +10,8 @@
        This document proposes the "Challenge Required" problem detail for cases where
 an origin requires a client to complete an interactive or automated challenge
 before a request can be processed. It allows the origin to tell the client that
-a non-idempotent request can be safely retried after challenge completion. 
+a non-idempotent request was not applied and can be safely retried after
+challenge completion. 
     ' name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
 <meta content="draft-authors-httpbis-challenge-problem-detail-latest" name="ietf.draft">
@@ -1047,7 +1048,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Meunier</td>
-<td class="center">Expires 4 June 2027</td>
+<td class="center">Expires 5 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1060,12 +1061,12 @@ svg {
 <dd class="internet-draft">draft-authors-httpbis-challenge-problem-detail-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-01" class="published">1 December 2026</time>
+<time datetime="2026-12-02" class="published">2 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-04">4 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-05">5 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1081,7 +1082,8 @@ svg {
 <p id="section-abstract-1">This document proposes the "Challenge Required" problem detail for cases where
 an origin requires a client to complete an interactive or automated challenge
 before a request can be processed. It allows the origin to tell the client that
-a non-idempotent request can be safely retried after challenge completion.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+a non-idempotent request was not applied and can be safely retried after
+challenge completion.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-about-this-document">
@@ -1117,7 +1119,7 @@ a non-idempotent request can be safely retried after challenge completion.<a hre
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 4 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 5 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1153,33 +1155,36 @@ a non-idempotent request can be safely retried after challenge completion.<a hre
             <p id="section-toc.1-1.2.1" class="keepWithNext"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-proposed-problem-detail" class="internal xref">Proposed Problem Detail</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
-            <p id="section-toc.1-1.3.1" class="keepWithNext"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
+            <p id="section-toc.1-1.3.1" class="keepWithNext"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-coordinating-replay-with-pr" class="internal xref">Coordinating Replay with <code>Problem-Resolved</code></a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
-            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-privacy-considerations" class="internal xref">Privacy Considerations</a></p>
+            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
-            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-privacy-considerations" class="internal xref">Privacy Considerations</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
-            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-references" class="internal xref">References</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1">
-                <p id="section-toc.1-1.6.2.1.1"><a href="#section-6.1" class="auto internal xref">6.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
 </li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2">
-                <p id="section-toc.1-1.6.2.2.1"><a href="#section-6.2" class="auto internal xref">6.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-references" class="internal xref">References</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1">
+                <p id="section-toc.1-1.7.2.1.1"><a href="#section-7.1" class="auto internal xref">7.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.2">
+                <p id="section-toc.1-1.7.2.2.1"><a href="#section-7.2" class="auto internal xref">7.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
 </li>
             </ul>
 </li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
-            <p id="section-toc.1-1.7.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-thibaults-questions-notes-a" class="internal xref">Thibault's Questions, Notes, and Observations</a></p>
-</li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
-            <p id="section-toc.1-1.8.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.8.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-thibaults-questions-notes-a" class="internal xref">Thibault's Questions, Notes, and Observations</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
-            <p id="section-toc.1-1.9.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+            <p id="section-toc.1-1.9.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
+            <p id="section-toc.1-1.10.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
 </li>
         </ul>
 </nav>
@@ -1201,11 +1206,16 @@ fresh proof with the supplied nonce (<span><a href="https://rfc-editor.org/rfc/r
 Early, the client can retry after the TLS handshake (<span><a href="https://rfc-editor.org/rfc/rfc8470#section-5.2" class="relref">Section 5.2</a> of [<a href="#RFC8470" class="cite xref">RFC8470</a>]</span>).
 Can an origin tell the client just as clearly when to retry after a challenge of
 its own?<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">An orthogonal approach is <code>Idempotency-Key</code> (<span>[<a href="#IDEMPOTENCY-KEY" class="cite xref">IDEMPOTENCY-KEY</a>]</span>), where the
+client knows ahead of time that an endpoint supports idempotency keys and
+attaches one so the origin can deduplicate retries of an applied request. Here,
+the client has no foreknowledge that a challenge will occur, and the origin
+signals that the request was never applied in the first place.<a href="#section-1-3" class="pilcrow">¶</a></p>
 <ul class="normal ulEmpty">
-<li class="normal ulEmpty" id="section-1-3.1">
-          <p id="section-1-3.1.1"><strong>Editor's note:</strong> There is a weird imbalance here. The client has sent a
+<li class="normal ulEmpty" id="section-1-4.1">
+          <p id="section-1-4.1.1"><strong>Editor's note:</strong> There is a weird imbalance here. The client has sent a
 POST and may have discarded the form data. At the same time, the origin does
-not want to keep the request while the user solves the challenge.<a href="#section-1-3.1.1" class="pilcrow">¶</a></p>
+not want to keep the request while the user solves the challenge.<a href="#section-1-4.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
@@ -1215,55 +1225,209 @@ not want to keep the request while the user solves the challenge.<a href="#secti
       <h2 id="name-proposed-problem-detail">
 <a href="#section-2" class="section-number selfRef">2. </a><a href="#name-proposed-problem-detail" class="section-name selfRef">Proposed Problem Detail</a>
       </h2>
-<p id="section-2-1">An origin that has not applied the request can send the "Challenge Required"
-problem detail (see <a href="#iana" class="auto internal xref">Section 5</a>) in the response body as <code>application/problem+json</code>
-(<span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>), or in an HTTP header as proposed in <span>[<a href="#PROBLEM-HEADER" class="cite xref">PROBLEM-HEADER</a>]</span>.<a href="#section-2-1" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-2-2">
+<p id="section-2-1">An origin that has not applied (and will not apply) a request can send the
+"Challenge Required" problem detail (see <a href="#iana" class="auto internal xref">Section 6</a>) using the <code>Problem-Details</code>
+HTTP header (<span>[<a href="#PROBLEM-HEADER" class="cite xref">PROBLEM-HEADER</a>]</span>). It is defined as a problem detail
+(<span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>) and can also be carried as <code>application/problem+json</code>.<a href="#section-2-1" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-2-2">
+<pre>
+Problem-Details: type="https://todo.example/challenge-required",
+  title=%"Challenge Required",
+  instance="/c/arbitrary-id"
+</pre><a href="#section-2-2" class="pilcrow">¶</a>
+</div>
+<div class="lang-json sourcecode" id="section-2-3">
 <pre>
 {
   "type": "https://todo.example/challenge-required",
   "title": "Challenge Required",
   "detail": "Please solve the CAPTCHA and retry the request.",
-  "instance": "arbitrary-bytes"
+  "instance": "/c/arbitrary-id"
 }
-</pre><a href="#section-2-2" class="pilcrow">¶</a>
+</pre><a href="#section-2-3" class="pilcrow">¶</a>
 </div>
-<p id="section-2-3">The instance is optional, and it requires the origin to be able to re-derive the
-"instance" label all through a given challenge time window. If the client intends
-to replay the request, it should preserve the instance bytes. When set, the
-client would replay the request only if it receives a Problem-Resolved header
-for the origin. It is recommended that clients discard a given instance after 10
-minutes. This does not imply they failed the origin challenge, or that the origin
-is unresponsive.<a href="#section-2-3" class="pilcrow">¶</a></p>
-<p id="section-2-4"><code>Problem-Resolved: "&lt;instance&gt;", ...</code> is a Structured Field List of Strings
-(<span>[<a href="#RFC9651" class="cite xref">RFC9651</a>]</span>, which obsoletes <span>[<a href="#RFC8941" class="cite xref">RFC8941</a>]</span>) that an origin sends when a given
-problem is resolved.<a href="#section-2-4" class="pilcrow">¶</a></p>
+<p id="section-2-4">Challenges are commonly served as an HTML interstitial (e.g., 403 or 429), an
+iframe, or a redirect (3xx) to a challenge page. In these cases the response
+body is used by the challenge or ignored on redirect, so the <code>Problem-Details</code>
+header is used. On a redirect, <code>Problem-Details</code> goes on the initial 3xx
+response to the unapplied request, before a redirect downgrades a POST to GET
+and drops the body.<a href="#section-2-4" class="pilcrow">¶</a></p>
+<p id="section-2-5">Even without <code>instance</code> or automatic replay, this problem detail is useful on
+its own. Clients know the request was not applied, and tooling can distinguish
+challenges from permanent errors.<a href="#section-2-5" class="pilcrow">¶</a></p>
+<ul class="normal ulEmpty">
+<li class="normal ulEmpty" id="section-2-6.1">
+          <p id="section-2-6.1.1"><strong>Editor's note:</strong> RFC 9457 is framed around 4xx/5xx error responses, whereas
+DoS and WAF deployments often use 3xx redirects to a challenge page. We need
+to confirm whether carrying <code>Problem-Details</code> on 3xx responses is acceptable,
+and what recommended status code(s) to register (likely 403 or 429).<a href="#section-2-6.1.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+</section>
+</div>
+<div id="coordinating-replay-with-problem-resolved">
+<section id="section-3">
+      <h2 id="name-coordinating-replay-with-pr">
+<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-coordinating-replay-with-pr" class="section-name selfRef">Coordinating Replay with <code>Problem-Resolved</code></a>
+      </h2>
+<ul class="normal ulEmpty">
+<li class="normal ulEmpty" id="section-3-1.1">
+          <p id="section-3-1.1.1"><strong>Editor's note:</strong> This could be split into its own document.<a href="#section-3-1.1.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="section-3-2">The <code>instance</code> member is optional (<span><a href="https://rfc-editor.org/rfc/rfc9457#section-3.1.5" class="relref">Section 3.1.5</a> of [<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>). Its value is
+an opaque URI reference chosen by the origin, and it requires the origin to be
+able to re-derive the "instance" label all through a given challenge time window
+(for instance, by carrying it in challenge state or a cookie). If the client
+intends to replay the request, it should preserve the instance value. When set,
+the client would replay the request only if it receives a <code>Problem-Resolved</code>
+header for the origin. It is recommended that clients discard a given instance
+after 10 minutes. This does not imply they failed the origin challenge, or that
+the origin is unresponsive. Clients should also bound buffered request sizes and
+cap replay attempts to avoid loops. Both the challenge response and the
+<code>Problem-Resolved</code> response should carry <code>Cache-Control: no-store</code>.<a href="#section-3-2" class="pilcrow">¶</a></p>
+<p id="section-3-3"><code>Problem-Resolved: "&lt;instance&gt;", ...</code> is a Structured Field List of Strings
+(<span>[<a href="#RFC9651" class="cite xref">RFC9651</a>]</span>) that an origin sends when a given problem is resolved.<a href="#section-3-3" class="pilcrow">¶</a></p>
+<p id="section-3-4">The challenge flow itself may involve redirects, including to a cross-origin
+challenge host, before redirecting back to the challenged origin:<a href="#section-3-4" class="pilcrow">¶</a></p>
+<span id="name-cross-origin-redirect-chall"></span><figure id="figure-1">
+        <div id="section-3-5.1">
+          <div class="alignLeft art-svg artwork" id="section-3-5.1.1">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" height="480" width="560" viewBox="0 0 560 480" class="diagram" text-anchor="middle" font-family="monospace" font-size="13px" stroke-linecap="round">
+              <path d="M 8,32 L 8,64" fill="none" stroke="black"></path>
+              <path d="M 40,64 L 40,464" fill="none" stroke="black"></path>
+              <path d="M 80,32 L 80,64" fill="none" stroke="black"></path>
+              <path d="M 272,32 L 272,64" fill="none" stroke="black"></path>
+              <path d="M 328,64 L 328,216" fill="none" stroke="black"></path>
+              <path d="M 328,280 L 328,464" fill="none" stroke="black"></path>
+              <path d="M 392,32 L 392,64" fill="none" stroke="black"></path>
+              <path d="M 408,32 L 408,64" fill="none" stroke="black"></path>
+              <path d="M 488,64 L 488,464" fill="none" stroke="black"></path>
+              <path d="M 552,32 L 552,64" fill="none" stroke="black"></path>
+              <path d="M 8,32 L 80,32" fill="none" stroke="black"></path>
+              <path d="M 272,32 L 392,32" fill="none" stroke="black"></path>
+              <path d="M 408,32 L 552,32" fill="none" stroke="black"></path>
+              <path d="M 8,64 L 80,64" fill="none" stroke="black"></path>
+              <path d="M 272,64 L 392,64" fill="none" stroke="black"></path>
+              <path d="M 408,64 L 552,64" fill="none" stroke="black"></path>
+              <path d="M 40,96 L 64,96" fill="none" stroke="black"></path>
+              <path d="M 200,96 L 320,96" fill="none" stroke="black"></path>
+              <path d="M 48,128 L 64,128" fill="none" stroke="black"></path>
+              <path d="M 208,128 L 328,128" fill="none" stroke="black"></path>
+              <path d="M 40,224 L 64,224" fill="none" stroke="black"></path>
+              <path d="M 200,224 L 480,224" fill="none" stroke="black"></path>
+              <path d="M 48,240 L 64,240" fill="none" stroke="black"></path>
+              <path d="M 256,240 L 488,240" fill="none" stroke="black"></path>
+              <path d="M 40,256 L 64,256" fill="none" stroke="black"></path>
+              <path d="M 184,256 L 480,256" fill="none" stroke="black"></path>
+              <path d="M 48,272 L 64,272" fill="none" stroke="black"></path>
+              <path d="M 208,272 L 488,272" fill="none" stroke="black"></path>
+              <path d="M 40,320 L 64,320" fill="none" stroke="black"></path>
+              <path d="M 192,320 L 320,320" fill="none" stroke="black"></path>
+              <path d="M 48,352 L 64,352" fill="none" stroke="black"></path>
+              <path d="M 280,352 L 328,352" fill="none" stroke="black"></path>
+              <path d="M 40,432 L 64,432" fill="none" stroke="black"></path>
+              <path d="M 272,432 L 320,432" fill="none" stroke="black"></path>
+              <path d="M 48,448 L 64,448" fill="none" stroke="black"></path>
+              <path d="M 136,448 L 328,448" fill="none" stroke="black"></path>
+              <polygon class="arrowhead" points="488,256 476,250.4 476,261.6" fill="black" transform="rotate(0,480,256)"></polygon>
+              <polygon class="arrowhead" points="488,224 476,218.4 476,229.6" fill="black" transform="rotate(0,480,224)"></polygon>
+              <polygon class="arrowhead" points="328,432 316,426.4 316,437.6" fill="black" transform="rotate(0,320,432)"></polygon>
+              <polygon class="arrowhead" points="328,320 316,314.4 316,325.6" fill="black" transform="rotate(0,320,320)"></polygon>
+              <polygon class="arrowhead" points="328,96 316,90.4 316,101.6" fill="black" transform="rotate(0,320,96)"></polygon>
+              <polygon class="arrowhead" points="56,448 44,442.4 44,453.6" fill="black" transform="rotate(180,48,448)"></polygon>
+              <polygon class="arrowhead" points="56,352 44,346.4 44,357.6" fill="black" transform="rotate(180,48,352)"></polygon>
+              <polygon class="arrowhead" points="56,272 44,266.4 44,277.6" fill="black" transform="rotate(180,48,272)"></polygon>
+              <polygon class="arrowhead" points="56,240 44,234.4 44,245.6" fill="black" transform="rotate(180,48,240)"></polygon>
+              <polygon class="arrowhead" points="56,128 44,122.4 44,133.6" fill="black" transform="rotate(180,48,128)"></polygon>
+              <g class="text">
+                <text x="44" y="52">Client</text>
+                <text x="332" y="52">shop.example</text>
+                <text x="480" y="52">captcha.example</text>
+                <text x="92" y="100">POST</text>
+                <text x="152" y="100">/checkout</text>
+                <text x="88" y="132">302</text>
+                <text x="152" y="132">(Location:)</text>
+                <text x="184" y="148">https://captcha.example/recaptcha</text>
+                <text x="116" y="164">Problem-Details:</text>
+                <text x="160" y="180">type="...challenge...",</text>
+                <text x="172" y="196">instance="/c/arbitrary-id"</text>
+                <text x="88" y="228">GET</text>
+                <text x="148" y="228">/recaptcha</text>
+                <text x="88" y="244">200</text>
+                <text x="132" y="244">(solve</text>
+                <text x="204" y="244">challenge)</text>
+                <text x="92" y="260">POST</text>
+                <text x="144" y="260">/verify</text>
+                <text x="88" y="276">302</text>
+                <text x="152" y="276">(Location:)</text>
+                <text x="168" y="292">https://shop.example/cb?t=...</text>
+                <text x="88" y="324">GET</text>
+                <text x="144" y="324">/cb?t=...</text>
+                <text x="88" y="356">302</text>
+                <text x="144" y="356">/checkout</text>
+                <text x="228" y="356">(fallback)</text>
+                <text x="96" y="372">Set-Cookie:</text>
+                <text x="200" y="372">clearance=...</text>
+                <text x="120" y="388">Problem-Resolved:</text>
+                <text x="136" y="404">"/c/arbitrary-id"</text>
+                <text x="92" y="436">POST</text>
+                <text x="152" y="436">/checkout</text>
+                <text x="228" y="436">(replay)</text>
+                <text x="88" y="452">200</text>
+                <text x="116" y="452">OK</text>
+              </g>
+            </svg><a href="#section-3-5.1.1" class="pilcrow">¶</a>
+</div>
+</div>
+<figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
+<a href="#name-cross-origin-redirect-chall" class="selfRef">Cross-origin redirect challenge and replay</a>
+        </figcaption></figure>
+<p id="section-3-6">If the completion response includes both <code>Problem-Resolved</code> and a fallback
+redirect (3xx for legacy clients), an aware client replays the buffered request
+instead of following the fallback redirect.<a href="#section-3-6" class="pilcrow">¶</a></p>
+<ul class="normal ulEmpty">
+<li class="normal ulEmpty" id="section-3-7.1">
+          <p id="section-3-7.1.1"><strong>Editor's note:</strong> Browser integration has shenanigans around redirects, POST,
+<code>fetch()</code>, etc.<a href="#section-3-7.1.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
 </section>
 </div>
 <div id="security-considerations">
-<section id="section-3">
+<section id="section-4">
       <h2 id="name-security-considerations">
-<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
-<ol start="1" type="1" class="normal type-1" id="section-3-1">
-<li id="section-3-1.1">
-          <p id="section-3-1.1.1">Oracle attacks<a href="#section-3-1.1.1" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-4-1">
+<li id="section-4-1.1">
+          <p id="section-4-1.1.1">Oracle attacks<a href="#section-4-1.1.1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-3-1.1.2.1">
-              <p id="section-3-1.1.2.1.1">Not a concern as existing bots are already able to tell.<a href="#section-3-1.1.2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-4-1.1.2.1">
+              <p id="section-4-1.1.2.1.1">Not a concern as existing bots are already able to tell.<a href="#section-4-1.1.2.1.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </li>
-        <li id="section-3-1.2">
-          <p id="section-3-1.2.1">Passing the instance around<a href="#section-3-1.2.1" class="pilcrow">¶</a></p>
+        <li id="section-4-1.2">
+          <p id="section-4-1.2.1">Passing the instance around<a href="#section-4-1.2.1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-3-1.2.2.1">
-              <p id="section-3-1.2.2.1.1">For the site, alice.example could send the instance ID to bob.example, which
-would return it within Problem-Resolved. The instance should therefore be
-bound to the origin (and possibly more), without redirects.<a href="#section-3-1.2.2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-4-1.2.2.1">
+              <p id="section-4-1.2.2.1.1">For the site, alice.example could send the instance ID to bob.example, which
+would return it within Problem-Resolved. Redirects during the challenge
+flow are allowed, but the instance should be bound to the challenged origin
+(and possibly more), and that binding does not follow redirects.<a href="#section-4-1.2.2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-3-1.2.2.2">
-              <p id="section-3-1.2.2.2.1">For the client, there is no advantage.<a href="#section-3-1.2.2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-4-1.2.2.2">
+              <p id="section-4-1.2.2.2.1">For the client, there is no advantage.<a href="#section-4-1.2.2.2.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+</li>
+        <li id="section-4-1.3">
+          <p id="section-4-1.3.1">False "not applied" signals<a href="#section-4-1.3.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-4-1.3.2.1">
+              <p id="section-4-1.3.2.1.1">An origin should not emit this if the request might have been applied, or
+clients could double-apply a non-idempotent request.<a href="#section-4-1.3.2.1.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </li>
@@ -1271,19 +1435,23 @@ bound to the origin (and possibly more), without redirects.<a href="#section-3-1
 </section>
 </div>
 <div id="privacy-considerations">
-<section id="section-4">
+<section id="section-5">
       <h2 id="name-privacy-considerations">
-<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-privacy-considerations" class="section-name selfRef">Privacy Considerations</a>
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-privacy-considerations" class="section-name selfRef">Privacy Considerations</a>
       </h2>
-<ol start="1" type="1" class="normal type-1" id="section-4-1">
-<li id="section-4-1.1">
-          <p id="section-4-1.1.1">Tracking across requests through a new mechanism (yay)<a href="#section-4-1.1.1" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-5-1">
+<li id="section-5-1.1">
+          <p id="section-5-1.1.1">Tracking across requests through a new mechanism (yay)<a href="#section-5-1.1.1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-4-1.1.2.1">
-              <p id="section-4-1.1.2.1.1">As an origin, I provide an instance ID at time t = 0 while storing the
+<li class="normal" id="section-5-1.1.2.1">
+              <p id="section-5-1.1.2.1.1">As an origin, I provide an instance ID at time t = 0 while storing the
 original request. At time t = 1, I send a Problem-Resolved. If the client
 is able to provide the request, I know it's the same client. That's the
-point of a challenge though.<a href="#section-4-1.1.2.1.1" class="pilcrow">¶</a></p>
+point of a challenge though.<a href="#section-5-1.1.2.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-5-1.1.2.2">
+              <p id="section-5-1.1.2.2.1">Pending instances should be partitioned like other site state and cleared
+when cookies or site data are cleared.<a href="#section-5-1.1.2.2.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </li>
@@ -1291,23 +1459,25 @@ point of a challenge though.<a href="#section-4-1.1.2.1.1" class="pilcrow">¶</a
 </section>
 </div>
 <div id="iana">
-<section id="section-5">
+<section id="section-6">
       <h2 id="name-iana-considerations">
-<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
+<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
       </h2>
-<p id="section-5-1">The example URI is a placeholder for possible registration in the IANA HTTP
-Problem Types registry <span>[<a href="#IANA-HTTP-PROBLEM-TYPES" class="cite xref">IANA-HTTP-PROBLEM-TYPES</a>]</span>.<a href="#section-5-1" class="pilcrow">¶</a></p>
+<p id="section-6-1">The example URI is a placeholder for possible registration in the IANA HTTP
+Problem Types registry <span>[<a href="#IANA-HTTP-PROBLEM-TYPES" class="cite xref">IANA-HTTP-PROBLEM-TYPES</a>]</span>. If <code>Problem-Resolved</code>
+remains in this document, it will also need registration in the HTTP Field Name
+Registry.<a href="#section-6-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-combined-references">
-<section id="section-6">
+<section id="section-7">
       <h2 id="name-references">
-<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-references" class="section-name selfRef">References</a>
+<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-references" class="section-name selfRef">References</a>
       </h2>
 <div id="sec-normative-references">
-<section id="section-6.1">
+<section id="section-7.1">
         <h3 id="name-normative-references">
-<a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+<a href="#section-7.1" class="section-number selfRef">7.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
 <dt id="RFC9457">[RFC9457]</dt>
@@ -1322,14 +1492,18 @@ Problem Types registry <span>[<a href="#IANA-HTTP-PROBLEM-TYPES" class="cite xre
 </section>
 </div>
 <div id="sec-informative-references">
-<section id="section-6.2">
+<section id="section-7.2">
         <h3 id="name-informative-references">
-<a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+<a href="#section-7.2" class="section-number selfRef">7.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
 <dt id="IANA-HTTP-PROBLEM-TYPES">[IANA-HTTP-PROBLEM-TYPES]</dt>
         <dd>
 <span class="refAuthor">IANA</span>, <span class="refTitle">"HTTP Problem Types"</span>, <span>n.d.</span>, <span>&lt;<a href="https://www.iana.org/assignments/http-problem-types">https://www.iana.org/assignments/http-problem-types</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="IDEMPOTENCY-KEY">[IDEMPOTENCY-KEY]</dt>
+        <dd>
+<span class="refAuthor">Jena, J.</span>, <span class="refAuthor">Dalal, S.</span>, and <span class="refAuthor">D. Tishkin</span>, <span class="refTitle">"The Idempotency-Key HTTP Header Field"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-httpapi-idempotency-key-header-09</span>, <time datetime="2026-11-21" class="refDate">21 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-idempotency-key-header-09">https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-idempotency-key-header-09</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="PARTIAL-POST-REPLAY">[PARTIAL-POST-REPLAY]</dt>
         <dd>
@@ -1342,10 +1516,6 @@ Problem Types registry <span>[<a href="#IANA-HTTP-PROBLEM-TYPES" class="cite xre
 <dt id="RFC8470">[RFC8470]</dt>
         <dd>
 <span class="refAuthor">Thomson, M.</span>, <span class="refAuthor">Nottingham, M.</span>, and <span class="refAuthor">W. Tarreau</span>, <span class="refTitle">"Using Early Data in HTTP"</span>, <span class="seriesInfo">RFC 8470</span>, <span class="seriesInfo">DOI 10.17487/RFC8470</span>, <time datetime="2018-09" class="refDate">September 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8470">https://www.rfc-editor.org/rfc/rfc8470</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="RFC8941">[RFC8941]</dt>
-        <dd>
-<span class="refAuthor">Nottingham, M.</span> and <span class="refAuthor">P. Kamp</span>, <span class="refTitle">"Structured Field Values for HTTP"</span>, <span class="seriesInfo">RFC 8941</span>, <span class="seriesInfo">DOI 10.17487/RFC8941</span>, <time datetime="2021-02" class="refDate">February 2021</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8941">https://www.rfc-editor.org/rfc/rfc8941</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9110">[RFC9110]</dt>
         <dd>
@@ -1381,6 +1551,9 @@ all (beyond the problem detail definition).<a href="#appendix-A-1.2.1" class="pi
           <p id="appendix-A-1.4.1">One thing we hope for with such a header, beyond user-visible benefits
 (clients and origins), is that it would facilitate measurements and further
 improve the ecosystem.<a href="#appendix-A-1.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li id="appendix-A-1.5">
+          <p id="appendix-A-1.5.1">Should we split "Challenge Required" from <code>Problem-Resolved</code>?<a href="#appendix-A-1.5.1" class="pilcrow">¶</a></p>
 </li>
       </ol>
 </section>
