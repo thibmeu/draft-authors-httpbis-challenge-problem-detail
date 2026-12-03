@@ -104,8 +104,8 @@ Challenges are commonly served as an HTML interstitial (e.g., 403 or 429), an
 iframe, or a redirect (3xx) to a challenge page. In these cases the response
 body is used by the challenge or ignored on redirect, so the `Problem-Details`
 header is used. On a redirect, `Problem-Details` goes on the initial 3xx
-response to the unapplied request, before a redirect downgrades a POST to GET
-and drops the body.
+response to the unapplied request, even if the client follows the redirect
+with a GET and discards the original request body.
 
 Even without `instance` or automatic replay, this problem detail is useful on
 its own. Clients know the request was not applied, and tooling can distinguish
