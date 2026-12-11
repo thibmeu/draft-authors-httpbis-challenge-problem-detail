@@ -59,8 +59,9 @@ When a client requests a resource from an origin, that origin may require more
 information from the client. The client may need to log in, solve a CAPTCHA, or
 complete a proof of work. This creates issues when the request is non-idempotent.
 For instance, a client makes a POST that charges a credit card. If the origin
-challenges the client before applying the POST, how does the client know it can
-safely retry ({{Section 9.2.2 of RFC9110}})?
+challenges the client before applying the POST, how does the client know
+whether the request was applied, or if it can safely retry
+({{Section 9.2.2 of RFC9110}})?
 
 Some responses already tell the client how to retry. A DPoP challenge asks for a
 fresh proof with the supplied nonce ({{Section 9 of RFC9449}}). With 425 Too
@@ -76,7 +77,32 @@ signals that the request was never applied in the first place.
 
 > **Editor's note:** There is a weird imbalance here. The client has sent a
 > POST and may have discarded the form data. At the same time, the origin does
-> not want to keep the request while the user solves the challenge.
+> not want to keep the request while the user solves the challenge. Moving
+> buffering to the client avoids origin-side workarounds, though recomputing
+> time-sensitive fields like timestamps remains a caveat.
+
+## Existing Challenge Deployments
+
+Today's challenge deployments vary widely across vendors and platforms, with no
+standard signal for clients:
+
+- **Inline HTML/JS interstitials**: the proxy or WAF returns an HTML challenge
+  page using varying status codes (200, 202, 403, 405, or 429) and
+  vendor-specific headers or body markers, sets a clearance cookie on
+  completion, and reloads the page. Non-GET requests and non-browser clients
+  (`fetch()`, mobile apps, APIs) are handled inconsistently. Some bounce the
+  original POST back through the client in a signed, encrypted blob, some rely
+  on vendor-specific client SDKs to intercept and retry, and others drop the
+  POST body or fail non-GET requests.
+- **Redirect-based interstitials**: the origin or WAF returns a 3xx redirect
+  (often cross-origin) to a challenge page, sets a clearance cookie on
+  completion, and redirects back. Unless the client cooperates, non-GET request
+  bodies are lost on redirect.
+- **Embedded widgets**: JavaScript or an iframe inside an application page runs
+  an interactive puzzle or proof of work and returns an opaque token that the
+  application submits with its own request. These do not wrap a single HTTP
+  request, though a standard problem detail can still help telemetry and
+  automated clients identify challenge interactions.
 
 # Proposed Problem Detail
 
@@ -100,12 +126,18 @@ Problem-Details: type="https://todo.example/challenge-required",
 }
 ~~~
 
+For testing purposes, a publicly accessible placeholder URL is available at
+<https://thibmeu.github.io/draft-authors-httpbis-challenge-problem-detail/challenge-required.json>.
+
 Challenges are commonly served as an HTML interstitial (e.g., 403 or 429), an
 iframe, or a redirect (3xx) to a challenge page. In these cases the response
 body is used by the challenge or ignored on redirect, so the `Problem-Details`
 header is used. On a redirect, `Problem-Details` goes on the initial 3xx
 response to the unapplied request, even if the client follows the redirect
-with a GET and discards the original request body.
+with a GET and discards the original request body. Because a problem detail
+qualifies the response's single HTTP status code ({{Section 1 of RFC9457}},
+{{Section 1 of PROBLEM-HEADER}}), chained proxies cannot present multiple
+values.
 
 Even without `instance` or automatic replay, this problem detail is useful on
 its own. Clients know the request was not applied, and tooling can distinguish
@@ -118,19 +150,32 @@ challenges from permanent errors.
 
 # Coordinating Replay with `Problem-Resolved`
 
-> **Editor's note:** This could be split into its own document.
+> **Editor's note:** This could be split into its own document. Specifically,
+> client's expected replay behaviour could be distinct from origin's sending
+> a `Problem-Resolved` header.
 
-The `instance` member is optional ({{Section 3.1.5 of RFC9457}}). Its value is
-an opaque URI reference chosen by the origin, and it requires the origin to be
-able to re-derive the "instance" label all through a given challenge time window
-(for instance, by carrying it in challenge state or a cookie). If the client
-intends to replay the request, it should preserve the instance value. When set,
-the client would replay the request only if it receives a `Problem-Resolved`
-header for the origin. It is recommended that clients discard a given instance
-after 10 minutes. This does not imply they failed the origin challenge, or that
-the origin is unresponsive. Clients should also bound buffered request sizes and
-cap replay attempts to avoid loops. Both the challenge response and the
+The `instance` member is optional. It identifies which buffered request to
+replay, which is useful when multiple challenges run concurrently (e.g., across
+tabs or nested iframes) and for debugging and telemetry. Per
+{{Section 3.1.5 of RFC9457}}, its value is an opaque URI reference that does not
+need to be dereferenceable (for instance, a relative path or an opaque
+identifier such as a cookie value), as long as the origin can re-derive it
+through the challenge window.
+
+If the client intends to replay the request, it buffers the request keyed by
+`instance` and replays it upon receiving a `Problem-Resolved` header with a
+matching `instance` from the challenged origin. It is recommended that clients
+discard a buffered instance after 10 minutes. This does not imply the challenge
+failed or the origin is unresponsive. Clients should also bound buffered
+request sizes, cap pending instances per origin, and cap replay attempts to
+avoid loops and memory exhaustion. Both the challenge response and the
 `Problem-Resolved` response should carry `Cache-Control: no-store`.
+
+> **Editor's note:** When replaying the buffered request, the client needs to
+> carry the challenge completion state (such as a clearance cookie set during
+> the challenge flow), or the origin will challenge the replayed request again.
+> How browsers should attach updated cookies to a buffered request is an open
+> question.
 
 `Problem-Resolved: "<instance>", ...` is a Structured Field List of Strings
 ({{RFC9651}}) that an origin sends when a given problem is resolved.
@@ -174,13 +219,17 @@ If the completion response includes both `Problem-Resolved` and a fallback
 redirect (3xx for legacy clients), an aware client replays the buffered request
 instead of following the fallback redirect.
 
-> **Editor's note:** Browser integration has shenanigans around redirects, POST,
-> `fetch()`, etc.
+> **Editor's note:** Browser integration has open questions around redirects,
+> POST, `fetch()`, DOM/navigation lifecycles, updating cookies on replay,
+> whether the 10-minute timeout is recommended, and whether flows that
+> complete without an origin HTTP response also need a JS API.
 
 # Security Considerations
 
 1. Oracle attacks
-   - Not a concern as existing bots are already able to tell.
+   - Revealing whether a request was challenged or when a challenge is solved
+     is not a new exposure: existing bots can already tell from interstitial
+     HTML, vendor headers, and the post-challenge response.
 2. Passing the instance around
    - For the site, alice.example could send the instance ID to bob.example, which
      would return it within Problem-Resolved. Redirects during the challenge
@@ -190,6 +239,9 @@ instead of following the fallback redirect.
 3. False "not applied" signals
    - An origin should not emit this if the request might have been applied, or
      clients could double-apply a non-idempotent request.
+4. Re-evaluating replayed requests
+   - Origins should not implicitly trust a replayed request. Normal WAF and
+     security checks still apply in case a client replays a different request.
 
 # Privacy Considerations
 
@@ -204,23 +256,27 @@ instead of following the fallback redirect.
 # IANA Considerations {#iana}
 
 The example URI is a placeholder for possible registration in the IANA HTTP
-Problem Types registry {{IANA-HTTP-PROBLEM-TYPES}}. If `Problem-Resolved`
-remains in this document, it will also need registration in the HTTP Field Name
-Registry.
+Problem Types registry {{IANA-HTTP-PROBLEM-TYPES}}. For testing purposes, a
+temporary placeholder JSON is hosted on GitHub Pages at
+<https://thibmeu.github.io/draft-authors-httpbis-challenge-problem-detail/challenge-required.json>.
+If `Problem-Resolved` remains in this document, it will also need registration
+in the HTTP Field Name Registry.
 
 --- back
 
 # Thibault's Questions, Notes, and Observations
 
 1. Could use a cookie for the instances of the challenge.
-2. The introduction is really focused on CAPTCHA. It seems this goes beyond.
+2. How should a replayed request carry the clearance cookie (or other state)
+   set during the challenge flow without surprising browser replay semantics?
+3. The introduction is really focused on CAPTCHA. It seems this goes beyond.
    Should we expand the scope? The current mechanism is not tied to CAPTCHA at
    all (beyond the problem detail definition).
-3. Some previous work: {{PARTIAL-POST-REPLAY}}.
-4. One thing we hope for with such a header, beyond user-visible benefits
-   (clients and origins), is that it would facilitate measurements and further
-   improve the ecosystem.
-5. Should we split "Challenge Required" from `Problem-Resolved`?
+4. Some previous work: {{PARTIAL-POST-REPLAY}}.
+5. One thing we hope for with such a header, beyond user-visible benefits
+   (clients and origins) and cross-vendor compatibility, is that it would
+   facilitate measurements and further improve the ecosystem.
+6. Should we split "Challenge Required" from `Problem-Resolved`?
 
 # Acknowledgments
 {:numbered="false"}

@@ -1,4 +1,5 @@
 LIBDIR := lib
+GHPAGES_EXTRA := challenge-required.json
 -include $(LIBDIR)/main.mk
 
 $(LIBDIR)/main.mk:
