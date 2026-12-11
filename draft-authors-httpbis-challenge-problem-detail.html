@@ -1209,7 +1209,9 @@ complete a proof of work. This creates issues when the request is non-idempotent
 For instance, a client makes a POST that charges a credit card. If the origin
 challenges the client before applying the POST, how does the client know
 whether the request was applied, or if it can safely retry
-(<span><a href="https://rfc-editor.org/rfc/rfc9110#section-9.2.2" class="relref">Section 9.2.2</a> of [<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>)?<a href="#section-1-1" class="pilcrow">¶</a></p>
+(<span><a href="https://rfc-editor.org/rfc/rfc9110#section-9.2.2" class="relref">Section 9.2.2</a> of [<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>)? Similarly, if an OPTIONS request or a fetch with
+<code>Accept: image/png</code> gets an HTML challenge page back, what is the client
+supposed to do with it (<span><a href="https://rfc-editor.org/rfc/rfc9457#section-1" class="relref">Section 1</a> of [<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>)?<a href="#section-1-1" class="pilcrow">¶</a></p>
 <p id="section-1-2">Some responses already tell the client how to retry. A DPoP challenge asks for a
 fresh proof with the supplied nonce (<span><a href="https://rfc-editor.org/rfc/rfc9449#section-9" class="relref">Section 9</a> of [<a href="#RFC9449" class="cite xref">RFC9449</a>]</span>). With 425 Too
 Early, the client can retry after the TLS handshake (<span><a href="https://rfc-editor.org/rfc/rfc8470#section-5.2" class="relref">Section 5.2</a> of [<a href="#RFC8470" class="cite xref">RFC8470</a>]</span>).
@@ -1659,7 +1661,8 @@ facilitate measurements and further improve the ecosystem.<a href="#appendix-A-1
 <p id="appendix-C-2">draft-authors-httpbis-challenge-problem-detail-01 (in progress)<a href="#appendix-C-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-C-3.1">
-          <p id="appendix-C-3.1.1">Summarize existing challenge deployments in the Introduction.<a href="#appendix-C-3.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-3.1.1">Summarize existing challenge deployments and non-HTML request examples in the
+Introduction.<a href="#appendix-C-3.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-3.2">
           <p id="appendix-C-3.2.1">Provide a placeholder problem type JSON URL on GitHub Pages for testing.<a href="#appendix-C-3.2.1" class="pilcrow">¶</a></p>
