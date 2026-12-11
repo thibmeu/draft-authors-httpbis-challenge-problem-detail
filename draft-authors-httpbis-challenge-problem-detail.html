@@ -18,17 +18,17 @@ challenge completion.
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.10.1
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.7
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-authors-httpbis-challenge-problem-detail.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1048,7 +1048,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Meunier</td>
-<td class="center">Expires 6 June 2027</td>
+<td class="center">Expires 14 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1061,12 +1061,12 @@ svg {
 <dd class="internet-draft">draft-authors-httpbis-challenge-problem-detail-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-03" class="published">3 December 2026</time>
+<time datetime="2026-12-11" class="published">11 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-06">6 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-14">14 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1119,7 +1119,7 @@ challenge completion.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 6 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 14 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1150,12 +1150,17 @@ challenge completion.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 <nav class="toc"><ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1">
             <p id="section-toc.1-1.1.1" class="keepWithNext"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.1">
+                <p id="section-toc.1-1.1.2.1.1" class="keepWithNext"><a href="#section-1.1" class="auto internal xref">1.1</a>.  <a href="#name-existing-challenge-deployme" class="internal xref">Existing Challenge Deployments</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2">
             <p id="section-toc.1-1.2.1" class="keepWithNext"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-proposed-problem-detail" class="internal xref">Proposed Problem Detail</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
-            <p id="section-toc.1-1.3.1" class="keepWithNext"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-coordinating-replay-with-pr" class="internal xref">Coordinating Replay with <code>Problem-Resolved</code></a></p>
+            <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-coordinating-replay-with-pr" class="internal xref">Coordinating Replay with <code>Problem-Resolved</code></a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
             <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
@@ -1199,8 +1204,9 @@ challenge completion.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 information from the client. The client may need to log in, solve a CAPTCHA, or
 complete a proof of work. This creates issues when the request is non-idempotent.
 For instance, a client makes a POST that charges a credit card. If the origin
-challenges the client before applying the POST, how does the client know it can
-safely retry (<span><a href="https://rfc-editor.org/rfc/rfc9110#section-9.2.2" class="relref">Section 9.2.2</a> of [<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>)?<a href="#section-1-1" class="pilcrow">¶</a></p>
+challenges the client before applying the POST, how does the client know
+whether the request was applied, or if it can safely retry
+(<span><a href="https://rfc-editor.org/rfc/rfc9110#section-9.2.2" class="relref">Section 9.2.2</a> of [<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>)?<a href="#section-1-1" class="pilcrow">¶</a></p>
 <p id="section-1-2">Some responses already tell the client how to retry. A DPoP challenge asks for a
 fresh proof with the supplied nonce (<span><a href="https://rfc-editor.org/rfc/rfc9449#section-9" class="relref">Section 9</a> of [<a href="#RFC9449" class="cite xref">RFC9449</a>]</span>). With 425 Too
 Early, the client can retry after the TLS handshake (<span><a href="https://rfc-editor.org/rfc/rfc8470#section-5.2" class="relref">Section 5.2</a> of [<a href="#RFC8470" class="cite xref">RFC8470</a>]</span>).
@@ -1215,9 +1221,45 @@ signals that the request was never applied in the first place.<a href="#section-
 <li class="normal ulEmpty" id="section-1-4.1">
           <p id="section-1-4.1.1"><strong>Editor's note:</strong> There is a weird imbalance here. The client has sent a
 POST and may have discarded the form data. At the same time, the origin does
-not want to keep the request while the user solves the challenge.<a href="#section-1-4.1.1" class="pilcrow">¶</a></p>
+not want to keep the request while the user solves the challenge. Moving
+buffering to the client avoids origin-side workarounds, though recomputing
+time-sensitive fields like timestamps remains a caveat.<a href="#section-1-4.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
+<div id="existing-challenge-deployments">
+<section id="section-1.1">
+        <h3 id="name-existing-challenge-deployme">
+<a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-existing-challenge-deployme" class="section-name selfRef">Existing Challenge Deployments</a>
+        </h3>
+<p id="section-1.1-1">Today's challenge deployments vary widely across vendors and platforms, with no
+standard signal for clients:<a href="#section-1.1-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-1.1-2.1">
+            <p id="section-1.1-2.1.1"><strong>Inline HTML/JS interstitials</strong>: the proxy or WAF returns an HTML challenge
+page using varying status codes (200, 202, 403, 405, or 429) and
+vendor-specific headers or body markers, sets a clearance cookie on
+completion, and reloads the page. Non-GET requests and non-browser clients
+(<code>fetch()</code>, mobile apps, APIs) are handled inconsistently. Some bounce the
+original POST back through the client in a signed, encrypted blob, some rely
+on vendor-specific client SDKs to intercept and retry, and others drop the
+POST body or fail non-GET requests.<a href="#section-1.1-2.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.1-2.2">
+            <p id="section-1.1-2.2.1"><strong>Redirect-based interstitials</strong>: the origin or WAF returns a 3xx redirect
+(often cross-origin) to a challenge page, sets a clearance cookie on
+completion, and redirects back. Unless the client cooperates, non-GET request
+bodies are lost on redirect.<a href="#section-1.1-2.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.1-2.3">
+            <p id="section-1.1-2.3.1"><strong>Embedded widgets</strong>: JavaScript or an iframe inside an application page runs
+an interactive puzzle or proof of work and returns an opaque token that the
+application submits with its own request. These do not wrap a single HTTP
+request, though a standard problem detail can still help telemetry and
+automated clients identify challenge interactions.<a href="#section-1.1-2.3.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
 </section>
 </div>
 <div id="proposed-problem-detail">
@@ -1246,21 +1288,26 @@ Problem-Details: type="https://todo.example/challenge-required",
 }
 </pre><a href="#section-2-3" class="pilcrow">¶</a>
 </div>
-<p id="section-2-4">Challenges are commonly served as an HTML interstitial (e.g., 403 or 429), an
+<p id="section-2-4">For testing purposes, a publicly accessible placeholder URL is available at
+<a href="https://thibmeu.github.io/draft-authors-httpbis-challenge-problem-detail/challenge-required.json">https://thibmeu.github.io/draft-authors-httpbis-challenge-problem-detail/challenge-required.json</a>.<a href="#section-2-4" class="pilcrow">¶</a></p>
+<p id="section-2-5">Challenges are commonly served as an HTML interstitial (e.g., 403 or 429), an
 iframe, or a redirect (3xx) to a challenge page. In these cases the response
 body is used by the challenge or ignored on redirect, so the <code>Problem-Details</code>
 header is used. On a redirect, <code>Problem-Details</code> goes on the initial 3xx
 response to the unapplied request, even if the client follows the redirect
-with a GET and discards the original request body.<a href="#section-2-4" class="pilcrow">¶</a></p>
-<p id="section-2-5">Even without <code>instance</code> or automatic replay, this problem detail is useful on
+with a GET and discards the original request body. Because a problem detail
+qualifies the response's single HTTP status code (<span><a href="https://rfc-editor.org/rfc/rfc9457#section-1" class="relref">Section 1</a> of [<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>,
+<span><a href="https://datatracker.ietf.org/doc/html/draft-nottingham-problem-header-01#section-1" class="relref">Section 1</a> of [<a href="#PROBLEM-HEADER" class="cite xref">PROBLEM-HEADER</a>]</span>), chained proxies cannot present multiple
+values.<a href="#section-2-5" class="pilcrow">¶</a></p>
+<p id="section-2-6">Even without <code>instance</code> or automatic replay, this problem detail is useful on
 its own. Clients know the request was not applied, and tooling can distinguish
-challenges from permanent errors.<a href="#section-2-5" class="pilcrow">¶</a></p>
+challenges from permanent errors.<a href="#section-2-6" class="pilcrow">¶</a></p>
 <ul class="normal ulEmpty">
-<li class="normal ulEmpty" id="section-2-6.1">
-          <p id="section-2-6.1.1"><strong>Editor's note:</strong> RFC 9457 is framed around 4xx/5xx error responses, whereas
+<li class="normal ulEmpty" id="section-2-7.1">
+          <p id="section-2-7.1.1"><strong>Editor's note:</strong> RFC 9457 is framed around 4xx/5xx error responses, whereas
 DoS and WAF deployments often use 3xx redirects to a challenge page. We need
 to confirm whether carrying <code>Problem-Details</code> on 3xx responses is acceptable,
-and what recommended status code(s) to register (likely 403 or 429).<a href="#section-2-6.1.1" class="pilcrow">¶</a></p>
+and what recommended status code(s) to register (likely 403 or 429).<a href="#section-2-7.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
@@ -1272,27 +1319,42 @@ and what recommended status code(s) to register (likely 403 or 429).<a href="#se
       </h2>
 <ul class="normal ulEmpty">
 <li class="normal ulEmpty" id="section-3-1.1">
-          <p id="section-3-1.1.1"><strong>Editor's note:</strong> This could be split into its own document.<a href="#section-3-1.1.1" class="pilcrow">¶</a></p>
+          <p id="section-3-1.1.1"><strong>Editor's note:</strong> This could be split into its own document. Specifically,
+client's expected replay behaviour could be distinct from origin's sending
+a <code>Problem-Resolved</code> header.<a href="#section-3-1.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="section-3-2">The <code>instance</code> member is optional (<span><a href="https://rfc-editor.org/rfc/rfc9457#section-3.1.5" class="relref">Section 3.1.5</a> of [<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>). Its value is
-an opaque URI reference chosen by the origin, and it requires the origin to be
-able to re-derive the "instance" label all through a given challenge time window
-(for instance, by carrying it in challenge state or a cookie). If the client
-intends to replay the request, it should preserve the instance value. When set,
-the client would replay the request only if it receives a <code>Problem-Resolved</code>
-header for the origin. It is recommended that clients discard a given instance
-after 10 minutes. This does not imply they failed the origin challenge, or that
-the origin is unresponsive. Clients should also bound buffered request sizes and
-cap replay attempts to avoid loops. Both the challenge response and the
-<code>Problem-Resolved</code> response should carry <code>Cache-Control: no-store</code>.<a href="#section-3-2" class="pilcrow">¶</a></p>
-<p id="section-3-3"><code>Problem-Resolved: "&lt;instance&gt;", ...</code> is a Structured Field List of Strings
-(<span>[<a href="#RFC9651" class="cite xref">RFC9651</a>]</span>) that an origin sends when a given problem is resolved.<a href="#section-3-3" class="pilcrow">¶</a></p>
-<p id="section-3-4">The challenge flow itself may involve redirects, including to a cross-origin
-challenge host, before redirecting back to the challenged origin:<a href="#section-3-4" class="pilcrow">¶</a></p>
+<p id="section-3-2">The <code>instance</code> member is optional. It identifies which buffered request to
+replay, which is useful when multiple challenges run concurrently (e.g., across
+tabs or nested iframes) and for debugging and telemetry. Per
+<span><a href="https://rfc-editor.org/rfc/rfc9457#section-3.1.5" class="relref">Section 3.1.5</a> of [<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>, its value is an opaque URI reference that does not
+need to be dereferenceable (for instance, a relative path or an opaque
+identifier such as a cookie value), as long as the origin can re-derive it
+through the challenge window.<a href="#section-3-2" class="pilcrow">¶</a></p>
+<p id="section-3-3">If the client intends to replay the request, it buffers the request keyed by
+<code>instance</code> and replays it upon receiving a <code>Problem-Resolved</code> header with a
+matching <code>instance</code> from the challenged origin. It is recommended that clients
+discard a buffered instance after 10 minutes. This does not imply the challenge
+failed or the origin is unresponsive. Clients should also bound buffered
+request sizes, cap pending instances per origin, and cap replay attempts to
+avoid loops and memory exhaustion. Both the challenge response and the
+<code>Problem-Resolved</code> response should carry <code>Cache-Control: no-store</code>.<a href="#section-3-3" class="pilcrow">¶</a></p>
+<ul class="normal ulEmpty">
+<li class="normal ulEmpty" id="section-3-4.1">
+          <p id="section-3-4.1.1"><strong>Editor's note:</strong> When replaying the buffered request, the client needs to
+carry the challenge completion state (such as a clearance cookie set during
+the challenge flow), or the origin will challenge the replayed request again.
+How browsers should attach updated cookies to a buffered request is an open
+question.<a href="#section-3-4.1.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="section-3-5"><code>Problem-Resolved: "&lt;instance&gt;", ...</code> is a Structured Field List of Strings
+(<span>[<a href="#RFC9651" class="cite xref">RFC9651</a>]</span>) that an origin sends when a given problem is resolved.<a href="#section-3-5" class="pilcrow">¶</a></p>
+<p id="section-3-6">The challenge flow itself may involve redirects, including to a cross-origin
+challenge host, before redirecting back to the challenged origin:<a href="#section-3-6" class="pilcrow">¶</a></p>
 <span id="name-cross-origin-redirect-chall"></span><figure id="figure-1">
-        <div id="section-3-5.1">
-          <div class="alignLeft art-svg artwork" id="section-3-5.1.1">
+        <div id="section-3-7.1">
+          <div class="alignLeft art-svg artwork" id="section-3-7.1.1">
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" height="480" width="560" viewBox="0 0 560 480" class="diagram" text-anchor="middle" font-family="monospace" font-size="13px" stroke-linecap="round">
               <path d="M 8,32 L 8,64" fill="none" stroke="black"></path>
               <path d="M 40,64 L 40,464" fill="none" stroke="black"></path>
@@ -1377,19 +1439,21 @@ challenge host, before redirecting back to the challenged origin:<a href="#secti
                 <text x="88" y="452">200</text>
                 <text x="116" y="452">OK</text>
               </g>
-            </svg><a href="#section-3-5.1.1" class="pilcrow">¶</a>
+            </svg><a href="#section-3-7.1.1" class="pilcrow">¶</a>
 </div>
 </div>
 <figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
 <a href="#name-cross-origin-redirect-chall" class="selfRef">Cross-origin redirect challenge and replay</a>
         </figcaption></figure>
-<p id="section-3-6">If the completion response includes both <code>Problem-Resolved</code> and a fallback
+<p id="section-3-8">If the completion response includes both <code>Problem-Resolved</code> and a fallback
 redirect (3xx for legacy clients), an aware client replays the buffered request
-instead of following the fallback redirect.<a href="#section-3-6" class="pilcrow">¶</a></p>
+instead of following the fallback redirect.<a href="#section-3-8" class="pilcrow">¶</a></p>
 <ul class="normal ulEmpty">
-<li class="normal ulEmpty" id="section-3-7.1">
-          <p id="section-3-7.1.1"><strong>Editor's note:</strong> Browser integration has shenanigans around redirects, POST,
-<code>fetch()</code>, etc.<a href="#section-3-7.1.1" class="pilcrow">¶</a></p>
+<li class="normal ulEmpty" id="section-3-9.1">
+          <p id="section-3-9.1.1"><strong>Editor's note:</strong> Browser integration has open questions around redirects,
+POST, <code>fetch()</code>, DOM/navigation lifecycles, updating cookies on replay,
+whether the 10-minute timeout is recommended, and whether flows that
+complete without an origin HTTP response also need a JS API.<a href="#section-3-9.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
@@ -1404,7 +1468,9 @@ instead of following the fallback redirect.<a href="#section-3-6" class="pilcrow
           <p id="section-4-1.1.1">Oracle attacks<a href="#section-4-1.1.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4-1.1.2.1">
-              <p id="section-4-1.1.2.1.1">Not a concern as existing bots are already able to tell.<a href="#section-4-1.1.2.1.1" class="pilcrow">¶</a></p>
+              <p id="section-4-1.1.2.1.1">Revealing whether a request was challenged or when a challenge is solved
+is not a new exposure: existing bots can already tell from interstitial
+HTML, vendor headers, and the post-challenge response.<a href="#section-4-1.1.2.1.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </li>
@@ -1428,6 +1494,15 @@ flow are allowed, but the instance should be bound to the challenged origin
 <li class="normal" id="section-4-1.3.2.1">
               <p id="section-4-1.3.2.1.1">An origin should not emit this if the request might have been applied, or
 clients could double-apply a non-idempotent request.<a href="#section-4-1.3.2.1.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+</li>
+        <li id="section-4-1.4">
+          <p id="section-4-1.4.1">Re-evaluating replayed requests<a href="#section-4-1.4.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-4-1.4.2.1">
+              <p id="section-4-1.4.2.1.1">Origins should not implicitly trust a replayed request. Normal WAF and
+security checks still apply in case a client replays a different request.<a href="#section-4-1.4.2.1.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </li>
@@ -1464,9 +1539,11 @@ when cookies or site data are cleared.<a href="#section-5-1.1.2.2.1" class="pilc
 <a href="#section-6" class="section-number selfRef">6. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
       </h2>
 <p id="section-6-1">The example URI is a placeholder for possible registration in the IANA HTTP
-Problem Types registry <span>[<a href="#IANA-HTTP-PROBLEM-TYPES" class="cite xref">IANA-HTTP-PROBLEM-TYPES</a>]</span>. If <code>Problem-Resolved</code>
-remains in this document, it will also need registration in the HTTP Field Name
-Registry.<a href="#section-6-1" class="pilcrow">¶</a></p>
+Problem Types registry <span>[<a href="#IANA-HTTP-PROBLEM-TYPES" class="cite xref">IANA-HTTP-PROBLEM-TYPES</a>]</span>. For testing purposes, a
+temporary placeholder JSON is hosted on GitHub Pages at
+<a href="https://thibmeu.github.io/draft-authors-httpbis-challenge-problem-detail/challenge-required.json">https://thibmeu.github.io/draft-authors-httpbis-challenge-problem-detail/challenge-required.json</a>.
+If <code>Problem-Resolved</code> remains in this document, it will also need registration
+in the HTTP Field Name Registry.<a href="#section-6-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-combined-references">
@@ -1511,7 +1588,7 @@ Registry.<a href="#section-6-1" class="pilcrow">¶</a></p>
 <dd class="break"></dd>
 <dt id="PROBLEM-HEADER">[PROBLEM-HEADER]</dt>
         <dd>
-<span class="refAuthor">Nottingham, M.</span>, <span class="refTitle">"The Problem-Details HTTP Header Field"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-nottingham-problem-header-00</span>, <time datetime="2026-10-30" class="refDate">30 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-nottingham-problem-header-00">https://datatracker.ietf.org/doc/html/draft-nottingham-problem-header-00</a>&gt;</span>. </dd>
+<span class="refAuthor">Nottingham, M.</span>, <span class="refTitle">"The Problem-Details HTTP Header Field"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-nottingham-problem-header-01</span>, <time datetime="2026-12-06" class="refDate">6 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-nottingham-problem-header-01">https://datatracker.ietf.org/doc/html/draft-nottingham-problem-header-01</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8470">[RFC8470]</dt>
         <dd>
@@ -1540,20 +1617,24 @@ Registry.<a href="#section-6-1" class="pilcrow">¶</a></p>
           <p id="appendix-A-1.1.1">Could use a cookie for the instances of the challenge.<a href="#appendix-A-1.1.1" class="pilcrow">¶</a></p>
 </li>
         <li id="appendix-A-1.2">
-          <p id="appendix-A-1.2.1">The introduction is really focused on CAPTCHA. It seems this goes beyond.
-Should we expand the scope? The current mechanism is not tied to CAPTCHA at
-all (beyond the problem detail definition).<a href="#appendix-A-1.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-A-1.2.1">How should a replayed request carry the clearance cookie (or other state)
+set during the challenge flow without surprising browser replay semantics?<a href="#appendix-A-1.2.1" class="pilcrow">¶</a></p>
 </li>
         <li id="appendix-A-1.3">
-          <p id="appendix-A-1.3.1">Some previous work: <span>[<a href="#PARTIAL-POST-REPLAY" class="cite xref">PARTIAL-POST-REPLAY</a>]</span>.<a href="#appendix-A-1.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-A-1.3.1">The introduction is really focused on CAPTCHA. It seems this goes beyond.
+Should we expand the scope? The current mechanism is not tied to CAPTCHA at
+all (beyond the problem detail definition).<a href="#appendix-A-1.3.1" class="pilcrow">¶</a></p>
 </li>
         <li id="appendix-A-1.4">
-          <p id="appendix-A-1.4.1">One thing we hope for with such a header, beyond user-visible benefits
-(clients and origins), is that it would facilitate measurements and further
-improve the ecosystem.<a href="#appendix-A-1.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-A-1.4.1">Some previous work: <span>[<a href="#PARTIAL-POST-REPLAY" class="cite xref">PARTIAL-POST-REPLAY</a>]</span>.<a href="#appendix-A-1.4.1" class="pilcrow">¶</a></p>
 </li>
         <li id="appendix-A-1.5">
-          <p id="appendix-A-1.5.1">Should we split "Challenge Required" from <code>Problem-Resolved</code>?<a href="#appendix-A-1.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-A-1.5.1">One thing we hope for with such a header, beyond user-visible benefits
+(clients and origins) and cross-vendor compatibility, is that it would
+facilitate measurements and further improve the ecosystem.<a href="#appendix-A-1.5.1" class="pilcrow">¶</a></p>
+</li>
+        <li id="appendix-A-1.6">
+          <p id="appendix-A-1.6.1">Should we split "Challenge Required" from <code>Problem-Resolved</code>?<a href="#appendix-A-1.6.1" class="pilcrow">¶</a></p>
 </li>
       </ol>
 </section>
