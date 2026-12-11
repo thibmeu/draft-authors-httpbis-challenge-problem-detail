@@ -61,7 +61,9 @@ complete a proof of work. This creates issues when the request is non-idempotent
 For instance, a client makes a POST that charges a credit card. If the origin
 challenges the client before applying the POST, how does the client know
 whether the request was applied, or if it can safely retry
-({{Section 9.2.2 of RFC9110}})?
+({{Section 9.2.2 of RFC9110}})? Similarly, if an OPTIONS request or a fetch with
+`Accept: image/png` gets an HTML challenge page back, what is the client
+supposed to do with it ({{Section 1 of RFC9457}})?
 
 Some responses already tell the client how to retry. A DPoP challenge asks for a
 fresh proof with the supplied nonce ({{Section 9 of RFC9449}}). With 425 Too
@@ -290,7 +292,8 @@ RFC Editor: Please remove this section prior to publication.
 
 draft-authors-httpbis-challenge-problem-detail-01 (in progress)
 
-* Summarize existing challenge deployments in the Introduction.
+* Summarize existing challenge deployments and non-HTML request examples in the
+  Introduction.
 * Provide a placeholder problem type JSON URL on GitHub Pages for testing.
 * Clarify client replay, non-dereferenceable `instance` URIs, chained proxies,
   and security considerations.
