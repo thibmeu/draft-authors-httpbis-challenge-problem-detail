@@ -283,3 +283,19 @@ in the HTTP Field Name Registry.
 
 TODO
 
+# Changelog
+{:numbered="false"}
+
+RFC Editor: Please remove this section prior to publication.
+
+draft-authors-httpbis-challenge-problem-detail-01 (in progress)
+
+* Summarize existing challenge deployments in the Introduction.
+* Provide a placeholder problem type JSON URL on GitHub Pages for testing.
+* Clarify client replay, non-dereferenceable `instance` URIs, chained proxies,
+  and security considerations.
+
+draft-authors-httpbis-challenge-problem-detail-00
+
+* Initial version.
+
