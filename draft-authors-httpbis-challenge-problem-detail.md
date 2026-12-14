@@ -21,7 +21,8 @@ author:
     email: ot-ietf@thibault.uk
 
 normative:
-  RFC9457:
+  PROBLEM-DETAIL: RFC9457
+  PROBLEM-HEADER: I-D.nottingham-problem-header
   RFC9651:
 
 informative:
@@ -33,7 +34,6 @@ informative:
     target: "https://www.iana.org/assignments/http-problem-types"
     author:
       - org: IANA
-  PROBLEM-HEADER: I-D.nottingham-problem-header
   IDEMPOTENCY-KEY: I-D.ietf-httpapi-idempotency-key-header
   PARTIAL-POST-REPLAY:
     title: "Partial POST Replay"
@@ -63,7 +63,7 @@ challenges the client before applying the POST, how does the client know
 whether the request was applied, or if it can safely retry
 ({{Section 9.2.2 of RFC9110}})? Similarly, if an OPTIONS request or a fetch with
 `Accept: image/png` gets an HTML challenge page back, what is the client
-supposed to do with it ({{Section 1 of RFC9457}})?
+supposed to do with it ({{Section 1 of PROBLEM-DETAIL}})?
 
 Some responses already tell the client how to retry. A DPoP challenge asks for a
 fresh proof with the supplied nonce ({{Section 9 of RFC9449}}). With 425 Too
@@ -111,7 +111,7 @@ standard signal for clients:
 An origin that has not applied (and will not apply) a request can send the
 "Challenge Required" problem detail (see {{iana}}) using the `Problem-Details`
 HTTP header ({{PROBLEM-HEADER}}). It is defined as a problem detail
-({{RFC9457}}) and can also be carried as `application/problem+json`.
+({{PROBLEM-DETAIL}}) and can also be carried as `application/problem+json`.
 
 ~~~ http
 Problem-Details: type="https://todo.example/challenge-required",
@@ -137,7 +137,7 @@ body is used by the challenge or ignored on redirect, so the `Problem-Details`
 header is used. On a redirect, `Problem-Details` goes on the initial 3xx
 response to the unapplied request, even if the client follows the redirect
 with a GET and discards the original request body. Because a problem detail
-qualifies the response's single HTTP status code ({{Section 1 of RFC9457}},
+qualifies the response's single HTTP status code ({{Section 1 of PROBLEM-DETAIL}},
 {{Section 1 of PROBLEM-HEADER}}), chained proxies cannot present multiple
 values.
 
@@ -159,7 +159,7 @@ challenges from permanent errors.
 The `instance` member is optional. It identifies which buffered request to
 replay, which is useful when multiple challenges run concurrently (e.g., across
 tabs or nested iframes) and for debugging and telemetry. Per
-{{Section 3.1.5 of RFC9457}}, its value is an opaque URI reference that does not
+{{Section 3.1.5 of PROBLEM-DETAIL}}, its value is an opaque URI reference that does not
 need to be dereferenceable (for instance, a relative path or an opaque
 identifier such as a cookie value), as long as the origin can re-derive it
 through the challenge window.
@@ -290,7 +290,12 @@ TODO
 
 RFC Editor: Please remove this section prior to publication.
 
-draft-authors-httpbis-challenge-problem-detail-01 (in progress)
+draft-authors-httpbis-challenge-problem-detail-02
+
+* Moving PROBLEM-HEADER to normative, and rename references to RFC9457 as
+  PROBLEM-DETAIL for readability
+
+draft-authors-httpbis-challenge-problem-detail-01
 
 * Summarize existing challenge deployments and non-HTML request examples in the
   Introduction.
