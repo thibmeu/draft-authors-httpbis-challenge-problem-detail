@@ -1211,7 +1211,7 @@ challenges the client before applying the POST, how does the client know
 whether the request was applied, or if it can safely retry
 (<span><a href="https://rfc-editor.org/rfc/rfc9110#section-9.2.2" class="relref">Section 9.2.2</a> of [<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>)? Similarly, if an OPTIONS request or a fetch with
 <code>Accept: image/png</code> gets an HTML challenge page back, what is the client
-supposed to do with it (<span><a href="https://rfc-editor.org/rfc/rfc9457#section-1" class="relref">Section 1</a> of [<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>)?<a href="#section-1-1" class="pilcrow">¶</a></p>
+supposed to do with it (<span><a href="https://rfc-editor.org/rfc/rfc9457#section-1" class="relref">Section 1</a> of [<a href="#PROBLEM-DETAIL" class="cite xref">PROBLEM-DETAIL</a>]</span>)?<a href="#section-1-1" class="pilcrow">¶</a></p>
 <p id="section-1-2">Some responses already tell the client how to retry. A DPoP challenge asks for a
 fresh proof with the supplied nonce (<span><a href="https://rfc-editor.org/rfc/rfc9449#section-9" class="relref">Section 9</a> of [<a href="#RFC9449" class="cite xref">RFC9449</a>]</span>). With 425 Too
 Early, the client can retry after the TLS handshake (<span><a href="https://rfc-editor.org/rfc/rfc8470#section-5.2" class="relref">Section 5.2</a> of [<a href="#RFC8470" class="cite xref">RFC8470</a>]</span>).
@@ -1275,7 +1275,7 @@ automated clients identify challenge interactions.<a href="#section-1.1-2.3.1" c
 <p id="section-2-1">An origin that has not applied (and will not apply) a request can send the
 "Challenge Required" problem detail (see <a href="#iana" class="auto internal xref">Section 6</a>) using the <code>Problem-Details</code>
 HTTP header (<span>[<a href="#PROBLEM-HEADER" class="cite xref">PROBLEM-HEADER</a>]</span>). It is defined as a problem detail
-(<span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>) and can also be carried as <code>application/problem+json</code>.<a href="#section-2-1" class="pilcrow">¶</a></p>
+(<span>[<a href="#PROBLEM-DETAIL" class="cite xref">PROBLEM-DETAIL</a>]</span>) and can also be carried as <code>application/problem+json</code>.<a href="#section-2-1" class="pilcrow">¶</a></p>
 <div class="lang-http sourcecode" id="section-2-2">
 <pre>
 Problem-Details: type="https://todo.example/challenge-required",
@@ -1301,7 +1301,7 @@ body is used by the challenge or ignored on redirect, so the <code>Problem-Detai
 header is used. On a redirect, <code>Problem-Details</code> goes on the initial 3xx
 response to the unapplied request, even if the client follows the redirect
 with a GET and discards the original request body. Because a problem detail
-qualifies the response's single HTTP status code (<span><a href="https://rfc-editor.org/rfc/rfc9457#section-1" class="relref">Section 1</a> of [<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>,
+qualifies the response's single HTTP status code (<span><a href="https://rfc-editor.org/rfc/rfc9457#section-1" class="relref">Section 1</a> of [<a href="#PROBLEM-DETAIL" class="cite xref">PROBLEM-DETAIL</a>]</span>,
 <span><a href="https://datatracker.ietf.org/doc/html/draft-nottingham-problem-header-01#section-1" class="relref">Section 1</a> of [<a href="#PROBLEM-HEADER" class="cite xref">PROBLEM-HEADER</a>]</span>), chained proxies cannot present multiple
 values.<a href="#section-2-5" class="pilcrow">¶</a></p>
 <p id="section-2-6">Even without <code>instance</code> or automatic replay, this problem detail is useful on
@@ -1332,7 +1332,7 @@ a <code>Problem-Resolved</code> header.<a href="#section-3-1.1.1" class="pilcrow
 <p id="section-3-2">The <code>instance</code> member is optional. It identifies which buffered request to
 replay, which is useful when multiple challenges run concurrently (e.g., across
 tabs or nested iframes) and for debugging and telemetry. Per
-<span><a href="https://rfc-editor.org/rfc/rfc9457#section-3.1.5" class="relref">Section 3.1.5</a> of [<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>, its value is an opaque URI reference that does not
+<span><a href="https://rfc-editor.org/rfc/rfc9457#section-3.1.5" class="relref">Section 3.1.5</a> of [<a href="#PROBLEM-DETAIL" class="cite xref">PROBLEM-DETAIL</a>]</span>, its value is an opaque URI reference that does not
 need to be dereferenceable (for instance, a relative path or an opaque
 identifier such as a cookie value), as long as the origin can re-derive it
 through the challenge window.<a href="#section-3-2" class="pilcrow">¶</a></p>
@@ -1562,9 +1562,13 @@ in the HTTP Field Name Registry.<a href="#section-6-1" class="pilcrow">¶</a></p
 <a href="#section-7.1" class="section-number selfRef">7.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
-<dt id="RFC9457">[RFC9457]</dt>
+<dt id="PROBLEM-DETAIL">[PROBLEM-DETAIL]</dt>
         <dd>
 <span class="refAuthor">Nottingham, M.</span>, <span class="refAuthor">Wilde, E.</span>, and <span class="refAuthor">S. Dalal</span>, <span class="refTitle">"Problem Details for HTTP APIs"</span>, <span class="seriesInfo">RFC 9457</span>, <span class="seriesInfo">DOI 10.17487/RFC9457</span>, <time datetime="2023-07" class="refDate">July 2023</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9457">https://www.rfc-editor.org/rfc/rfc9457</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="PROBLEM-HEADER">[PROBLEM-HEADER]</dt>
+        <dd>
+<span class="refAuthor">Nottingham, M.</span>, <span class="refTitle">"The Problem-Details HTTP Header Field"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-nottingham-problem-header-01</span>, <time datetime="2026-12-06" class="refDate">6 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-nottingham-problem-header-01">https://datatracker.ietf.org/doc/html/draft-nottingham-problem-header-01</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9651">[RFC9651]</dt>
       <dd>
@@ -1590,10 +1594,6 @@ in the HTTP Field Name Registry.<a href="#section-6-1" class="pilcrow">¶</a></p
 <dt id="PARTIAL-POST-REPLAY">[PARTIAL-POST-REPLAY]</dt>
         <dd>
 <span class="refAuthor">Frindell, A.</span>, <span class="refTitle">"Partial POST Replay"</span>, <time datetime="2019-04" class="refDate">April 2019</time>, <span>&lt;<a href="https://github.com/HTTPWorkshop/workshop2019/blob/main/talks/frindell-partialpostreplay.pdf">https://github.com/HTTPWorkshop/workshop2019/blob/main/talks/frindell-partialpostreplay.pdf</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="PROBLEM-HEADER">[PROBLEM-HEADER]</dt>
-        <dd>
-<span class="refAuthor">Nottingham, M.</span>, <span class="refTitle">"The Problem-Details HTTP Header Field"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-nottingham-problem-header-01</span>, <time datetime="2026-12-06" class="refDate">6 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-nottingham-problem-header-01">https://datatracker.ietf.org/doc/html/draft-nottingham-problem-header-01</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8470">[RFC8470]</dt>
         <dd>
@@ -1658,24 +1658,31 @@ facilitate measurements and further improve the ecosystem.<a href="#appendix-A-1
 <a href="#name-changelog" class="section-name selfRef">Changelog</a>
       </h2>
 <p id="appendix-C-1">RFC Editor: Please remove this section prior to publication.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
-<p id="appendix-C-2">draft-authors-httpbis-challenge-problem-detail-01 (in progress)<a href="#appendix-C-2" class="pilcrow">¶</a></p>
+<p id="appendix-C-2">draft-authors-httpbis-challenge-problem-detail-02<a href="#appendix-C-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-C-3.1">
-          <p id="appendix-C-3.1.1">Summarize existing challenge deployments and non-HTML request examples in the
-Introduction.<a href="#appendix-C-3.1.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-3.2">
-          <p id="appendix-C-3.2.1">Provide a placeholder problem type JSON URL on GitHub Pages for testing.<a href="#appendix-C-3.2.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-3.3">
-          <p id="appendix-C-3.3.1">Clarify client replay, non-dereferenceable <code>instance</code> URIs, chained proxies,
-and security considerations.<a href="#appendix-C-3.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-3.1.1">Moving PROBLEM-HEADER to normative, and rename references to RFC9457 as
+PROBLEM-DETAIL for readability<a href="#appendix-C-3.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-C-4">draft-authors-httpbis-challenge-problem-detail-00<a href="#appendix-C-4" class="pilcrow">¶</a></p>
+<p id="appendix-C-4">draft-authors-httpbis-challenge-problem-detail-01<a href="#appendix-C-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-C-5.1">
-          <p id="appendix-C-5.1.1">Initial version.<a href="#appendix-C-5.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-5.1.1">Summarize existing challenge deployments and non-HTML request examples in the
+Introduction.<a href="#appendix-C-5.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-C-5.2">
+          <p id="appendix-C-5.2.1">Provide a placeholder problem type JSON URL on GitHub Pages for testing.<a href="#appendix-C-5.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-C-5.3">
+          <p id="appendix-C-5.3.1">Clarify client replay, non-dereferenceable <code>instance</code> URIs, chained proxies,
+and security considerations.<a href="#appendix-C-5.3.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="appendix-C-6">draft-authors-httpbis-challenge-problem-detail-00<a href="#appendix-C-6" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-C-7.1">
+          <p id="appendix-C-7.1.1">Initial version.<a href="#appendix-C-7.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>

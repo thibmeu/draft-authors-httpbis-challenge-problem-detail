@@ -97,7 +97,7 @@ Table of Contents
    the request was applied, or if it can safely retry (Section 9.2.2 of
    [RFC9110])?  Similarly, if an OPTIONS request or a fetch with Accept:
    image/png gets an HTML challenge page back, what is the client
-   supposed to do with it (Section 1 of [RFC9457])?
+   supposed to do with it (Section 1 of [PROBLEM-DETAIL])?
 
    Some responses already tell the client how to retry.  A DPoP
    challenge asks for a fresh proof with the supplied nonce (Section 9
@@ -151,8 +151,8 @@ Table of Contents
    An origin that has not applied (and will not apply) a request can
    send the "Challenge Required" problem detail (see Section 6) using
    the Problem-Details HTTP header ([PROBLEM-HEADER]).  It is defined as
-   a problem detail ([RFC9457]) and can also be carried as application/
-   problem+json.
+   a problem detail ([PROBLEM-DETAIL]) and can also be carried as
+   application/problem+json.
 
    Problem-Details: type="https://todo.example/challenge-required",
      title=%"Challenge Required",
@@ -179,8 +179,8 @@ Table of Contents
    request, even if the client follows the redirect with a GET and
    discards the original request body.  Because a problem detail
    qualifies the response's single HTTP status code (Section 1 of
-   [RFC9457], Section 1 of [PROBLEM-HEADER]), chained proxies cannot
-   present multiple values.
+   [PROBLEM-DETAIL], Section 1 of [PROBLEM-HEADER]), chained proxies
+   cannot present multiple values.
 
    Even without instance or automatic replay, this problem detail is
    useful on its own.  Clients know the request was not applied, and
@@ -201,8 +201,8 @@ Table of Contents
    The instance member is optional.  It identifies which buffered
    request to replay, which is useful when multiple challenges run
    concurrently (e.g., across tabs or nested iframes) and for debugging
-   and telemetry.  Per Section 3.1.5 of [RFC9457], its value is an
-   opaque URI reference that does not need to be dereferenceable (for
+   and telemetry.  Per Section 3.1.5 of [PROBLEM-DETAIL], its value is
+   an opaque URI reference that does not need to be dereferenceable (for
    instance, a relative path or an opaque identifier such as a cookie
    value), as long as the origin can re-derive it through the challenge
    window.
@@ -331,9 +331,17 @@ Table of Contents
 
 7.1.  Normative References
 
-   [RFC9457]  Nottingham, M., Wilde, E., and S. Dalal, "Problem Details
+   [PROBLEM-DETAIL]
+              Nottingham, M., Wilde, E., and S. Dalal, "Problem Details
               for HTTP APIs", RFC 9457, DOI 10.17487/RFC9457, July 2023,
               <https://www.rfc-editor.org/rfc/rfc9457>.
+
+   [PROBLEM-HEADER]
+              Nottingham, M., "The Problem-Details HTTP Header Field",
+              Work in Progress, Internet-Draft, draft-nottingham-
+              problem-header-01, 6 December 2026,
+              <https://datatracker.ietf.org/doc/html/draft-nottingham-
+              problem-header-01>.
 
    [RFC9651]  Nottingham, M. and P. Kamp, "Structured Field Values for
               HTTP", RFC 9651, DOI 10.17487/RFC9651, September 2024,
@@ -356,13 +364,6 @@ Table of Contents
               Frindell, A., "Partial POST Replay", April 2019,
               <https://github.com/HTTPWorkshop/workshop2019/blob/main/
               talks/frindell-partialpostreplay.pdf>.
-
-   [PROBLEM-HEADER]
-              Nottingham, M., "The Problem-Details HTTP Header Field",
-              Work in Progress, Internet-Draft, draft-nottingham-
-              problem-header-01, 6 December 2026,
-              <https://datatracker.ietf.org/doc/html/draft-nottingham-
-              problem-header-01>.
 
    [RFC8470]  Thomson, M., Nottingham, M., and W. Tarreau, "Using Early
               Data in HTTP", RFC 8470, DOI 10.17487/RFC8470, September
@@ -408,7 +409,12 @@ Changelog
 
    RFC Editor: Please remove this section prior to publication.
 
-   draft-authors-httpbis-challenge-problem-detail-01 (in progress)
+   draft-authors-httpbis-challenge-problem-detail-02
+
+   *  Moving PROBLEM-HEADER to normative, and rename references to
+      RFC9457 as PROBLEM-DETAIL for readability
+
+   draft-authors-httpbis-challenge-problem-detail-01
 
    *  Summarize existing challenge deployments and non-HTML request
       examples in the Introduction.
