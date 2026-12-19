@@ -1151,7 +1151,7 @@ instance has been resolved.<a href="#section-abstract-1" class="pilcrow">¶</a><
         </h2>
 <nav class="toc"><ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1">
-            <p id="section-toc.1-1.1.1" class="keepWithNext"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
+            <p id="section-toc.1-1.1.1"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.1">
                 <p id="section-toc.1-1.1.2.1.1" class="keepWithNext"><a href="#section-1.1" class="auto internal xref">1.1</a>.  <a href="#name-existing-challenge-deployme" class="internal xref">Existing Challenge Deployments</a></p>
@@ -1159,13 +1159,16 @@ instance has been resolved.<a href="#section-abstract-1" class="pilcrow">¶</a><
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.2">
                 <p id="section-toc.1-1.1.2.2.1" class="keepWithNext"><a href="#section-1.2" class="auto internal xref">1.2</a>.  <a href="#name-relationship-to-http-authen" class="internal xref">Relationship to HTTP Authentication</a></p>
 </li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.3">
+                <p id="section-toc.1-1.1.2.3.1" class="keepWithNext"><a href="#section-1.3" class="auto internal xref">1.3</a>.  <a href="#name-conventions-and-definitions" class="internal xref">Conventions and Definitions</a></p>
+</li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2">
-            <p id="section-toc.1-1.2.1"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-proposed-problem-detail" class="internal xref">Proposed Problem Detail</a></p>
+            <p id="section-toc.1-1.2.1"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-challenge-required-problem-" class="internal xref">"Challenge Required" Problem Detail""</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
-            <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-signalling-challenge-resolu" class="internal xref">Signalling Challenge Resolution with <code>Problem-Resolved</code></a></p>
+            <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-problem-resolved-to-signal-" class="internal xref"><code>Problem-Resolved</code> to Signal Challenge Resolution</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1">
                 <p id="section-toc.1-1.3.2.1.1"><a href="#section-3.1" class="auto internal xref">3.1</a>.  <a href="#name-same-origin-example-without" class="internal xref">Same-Origin Example Without Replay</a></p>
@@ -1222,19 +1225,107 @@ complete a proof of work. This creates issues when the request is non-idempotent
 For instance, a client makes a POST that charges a credit card. If the origin
 challenges the client before applying the POST, how does the client know
 whether the request was applied, or if it can safely retry
-(<span><a href="https://rfc-editor.org/rfc/rfc9110#section-9.2.2" class="relref">Section 9.2.2</a> of [<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>)? Similarly, if an OPTIONS request or a fetch with
+(<span><a href="https://rfc-editor.org/rfc/rfc9110#section-9.2.2" class="relref">Section 9.2.2</a> of [<a href="#HTTP" class="cite xref">HTTP</a>]</span>)? Similarly, if an OPTIONS request or a fetch with
 <code>Accept: image/png</code> gets an HTML challenge page back, what is the client
 supposed to do with it (<span><a href="https://rfc-editor.org/rfc/rfc9457#section-1" class="relref">Section 1</a> of [<a href="#PROBLEM-DETAIL" class="cite xref">PROBLEM-DETAIL</a>]</span>)?<a href="#section-1-1" class="pilcrow">¶</a></p>
 <p id="section-1-2">Some responses already tell the client how to retry. A DPoP challenge asks for a
-fresh proof with the supplied nonce (<span><a href="https://rfc-editor.org/rfc/rfc9449#section-9" class="relref">Section 9</a> of [<a href="#RFC9449" class="cite xref">RFC9449</a>]</span>). With 425 Too
-Early, the client can retry after the TLS handshake (<span><a href="https://rfc-editor.org/rfc/rfc8470#section-5.2" class="relref">Section 5.2</a> of [<a href="#RFC8470" class="cite xref">RFC8470</a>]</span>).
-Can an origin tell the client just as clearly when to retry after a challenge of
-its own?<a href="#section-1-2" class="pilcrow">¶</a></p>
-<p id="section-1-3">An orthogonal approach is <code>Idempotency-Key</code> (<span>[<a href="#IDEMPOTENCY-KEY" class="cite xref">IDEMPOTENCY-KEY</a>]</span>), where the
+fresh proof with the supplied nonce (<span><a href="https://rfc-editor.org/rfc/rfc9449#section-9" class="relref">Section 9</a> of [<a href="#DPOP" class="cite xref">DPOP</a>]</span>). With 425 (Too
+Early), the client can retry after the TLS handshake (<span><a href="https://rfc-editor.org/rfc/rfc8470#section-5.2" class="relref">Section 5.2</a> of [<a href="#EARLY" class="cite xref">EARLY</a>]</span>).
+Can an origin similarly indicate that a request was challenged and subsequently
+signal when that challenge has been resolved?<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">This document defines two origin-to-client signals: (1) the "Challenge Required"
+problem detail (<a href="#problem-detail" class="auto internal xref">Section 2</a>) to indicate that a request was not applied,
+and (2) the <code>Problem-Resolved</code> response header field (<a href="#problem-resolved" class="auto internal xref">Section 3</a>) to
+indicate when a previously identified challenge instance has been resolved (for
+example, so a client can update application state or dismiss a challenge UI).
+<a href="#fig-overview" class="auto internal xref">Figure 1</a> illustrates the boundary of these signals.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<span id="name-challenge-and-resolution-si"></span><div id="fig-overview">
+<figure id="figure-1">
+        <div id="section-1-4.1">
+          <div class="alignLeft art-svg artwork" id="section-1-4.1.1">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" height="384" width="528" viewBox="0 0 528 384" class="diagram" text-anchor="middle" font-family="monospace" font-size="13px" stroke-linecap="round">
+              <path d="M 8,32 L 8,64" fill="none" stroke="black"></path>
+              <path d="M 16,288 L 16,368" fill="none" stroke="black"></path>
+              <path d="M 40,64 L 40,272" fill="none" stroke="black"></path>
+              <path d="M 40,304 L 40,360" fill="none" stroke="black"></path>
+              <path d="M 80,32 L 80,64" fill="none" stroke="black"></path>
+              <path d="M 80,224 L 80,256" fill="none" stroke="black"></path>
+              <path d="M 440,224 L 440,256" fill="none" stroke="black"></path>
+              <path d="M 448,32 L 448,64" fill="none" stroke="black"></path>
+              <path d="M 480,64 L 480,280" fill="none" stroke="black"></path>
+              <path d="M 480,296 L 480,360" fill="none" stroke="black"></path>
+              <path d="M 520,32 L 520,64" fill="none" stroke="black"></path>
+              <path d="M 520,288 L 520,368" fill="none" stroke="black"></path>
+              <path d="M 8,32 L 80,32" fill="none" stroke="black"></path>
+              <path d="M 448,32 L 520,32" fill="none" stroke="black"></path>
+              <path d="M 8,64 L 80,64" fill="none" stroke="black"></path>
+              <path d="M 448,64 L 520,64" fill="none" stroke="black"></path>
+              <path d="M 40,96 L 64,96" fill="none" stroke="black"></path>
+              <path d="M 184,96 L 472,96" fill="none" stroke="black"></path>
+              <path d="M 48,126 L 64,126" fill="none" stroke="black"></path>
+              <path d="M 48,130 L 64,130" fill="none" stroke="black"></path>
+              <path d="M 232,126 L 480,126" fill="none" stroke="black"></path>
+              <path d="M 232,130 L 480,130" fill="none" stroke="black"></path>
+              <path d="M 80,224 L 440,224" fill="none" stroke="black"></path>
+              <path d="M 80,256 L 440,256" fill="none" stroke="black"></path>
+              <path d="M 16,288 L 32,288" fill="none" stroke="black"></path>
+              <path d="M 424,288 L 520,288" fill="none" stroke="black"></path>
+              <path d="M 48,318 L 64,318" fill="none" stroke="black"></path>
+              <path d="M 48,322 L 64,322" fill="none" stroke="black"></path>
+              <path d="M 296,318 L 480,318" fill="none" stroke="black"></path>
+              <path d="M 296,322 L 480,322" fill="none" stroke="black"></path>
+              <path d="M 16,368 L 520,368" fill="none" stroke="black"></path>
+              <polygon class="arrowhead" points="480,96 468,90.4 468,101.6" fill="black" transform="rotate(0,472,96)"></polygon>
+              <polygon class="arrowhead" points="56,320 44,314.4 44,325.6" fill="black" transform="rotate(180,48,320)"></polygon>
+              <polygon class="arrowhead" points="56,128 44,122.4 44,133.6" fill="black" transform="rotate(180,48,128)"></polygon>
+              <g class="text">
+                <text x="44" y="52">Client</text>
+                <text x="484" y="52">Origin</text>
+                <text x="92" y="100">HTTP</text>
+                <text x="144" y="100">request</text>
+                <text x="112" y="132">Challenge</text>
+                <text x="188" y="132">Required</text>
+                <text x="136" y="148">Problem-Details</text>
+                <text x="216" y="148">(or</text>
+                <text x="336" y="148">application/problem+json)</text>
+                <text x="204" y="164">type="...challenge-required"</text>
+                <text x="160" y="180">instance="/c/123"</text>
+                <text x="276" y="180">(optional)</text>
+                <text x="108" y="196">(request</text>
+                <text x="160" y="196">was</text>
+                <text x="192" y="196">not</text>
+                <text x="224" y="196">and</text>
+                <text x="260" y="196">will</text>
+                <text x="296" y="196">not</text>
+                <text x="324" y="196">be</text>
+                <text x="372" y="196">applied)</text>
+                <text x="128" y="244">Challenge</text>
+                <text x="216" y="244">interaction</text>
+                <text x="76" y="292">optional</text>
+                <text x="156" y="292">resolution</text>
+                <text x="228" y="292">signal</text>
+                <text x="296" y="292">(requires</text>
+                <text x="376" y="292">instance)</text>
+                <text x="144" y="324">Problem-Resolved:</text>
+                <text x="252" y="324">"/c/123"</text>
+                <text x="120" y="340">(subsequent</text>
+                <text x="188" y="340">HTTP</text>
+                <text x="248" y="340">response;</text>
+                <text x="308" y="340">same</text>
+                <text x="360" y="340">origin)</text>
+              </g>
+            </svg><a href="#section-1-4.1.1" class="pilcrow">¶</a>
+</div>
+</div>
+<figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
+<a href="#name-challenge-and-resolution-si" class="selfRef">Challenge and resolution signals</a>
+        </figcaption></figure>
+</div>
+<p id="section-1-5">An orthogonal approach is <code>Idempotency-Key</code> (<span>[<a href="#IDEMPOTENCY-KEY" class="cite xref">IDEMPOTENCY-KEY</a>]</span>), where the
 client knows ahead of time that an endpoint supports idempotency keys and
 attaches one so the origin can deduplicate retries of an applied request. Here,
-the client has no foreknowledge that a challenge will occur, and the origin
-signals that the request was never applied in the first place.<a href="#section-1-3" class="pilcrow">¶</a></p>
+the client has no knowledge that a challenge will occur, and the origin
+signals that the request was never applied in the first place.<a href="#section-1-5" class="pilcrow">¶</a></p>
 <div id="existing-challenge-deployments">
 <section id="section-1.1">
         <h3 id="name-existing-challenge-deployme">
@@ -1276,36 +1367,53 @@ automated clients identify challenge interactions.<a href="#section-1.1-2.3.1" c
         </h3>
 <p id="section-1.2-1">HTTP already defines a challenge-response framework using the 401
 (Unauthorized) status code and the <code>WWW-Authenticate</code> header field
-(<span><a href="https://rfc-editor.org/rfc/rfc9110#section-11" class="relref">Section 11</a> of [<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>, <span><a href="https://rfc-editor.org/rfc/rfc9110#section-15.5.2" class="relref">Section 15.5.2</a> of [<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>), including
-challenge-based schemes such as Privacy Pass (<span>[<a href="#RFC9577" class="cite xref">RFC9577</a>]</span>). Where both client
+(<span><a href="https://rfc-editor.org/rfc/rfc9110#section-11" class="relref">Section 11</a> of [<a href="#HTTP" class="cite xref">HTTP</a>]</span>, <span><a href="https://rfc-editor.org/rfc/rfc9110#section-15.5.2" class="relref">Section 15.5.2</a> of [<a href="#HTTP" class="cite xref">HTTP</a>]</span>), including
+challenge-based schemes such as Privacy Pass (<span>[<a href="#PRIVACYPASS-HTTP" class="cite xref">PRIVACYPASS-HTTP</a>]</span>). Where both client
 and origin support an HTTP authentication scheme, 401 and <code>WWW-Authenticate</code>
 provide a direct mechanism for issuing and answering challenges.<a href="#section-1.2-1" class="pilcrow">¶</a></p>
-<p id="section-1.2-2">A 401 response already indicates that the request was not applied. Many
-deployments instead use an interstitial or widget and set a clearance cookie
+<p id="section-1.2-2">While a 401 response indeed indicates that the request was not applied, many
+deployments use an interstitial or widget and set a clearance cookie
 on completion. "Challenge Required" lets them signal that the request was
 not applied without defining a new authentication scheme.<a href="#section-1.2-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="conventions-and-definitions">
+<section id="section-1.3">
+        <h3 id="name-conventions-and-definitions">
+<a href="#section-1.3" class="section-number selfRef">1.3. </a><a href="#name-conventions-and-definitions" class="section-name selfRef">Conventions and Definitions</a>
+        </h3>
+<p id="section-1.3-1">The key words "<span class="bcp14">MUST</span>", "<span class="bcp14">MUST NOT</span>", "<span class="bcp14">REQUIRED</span>", "<span class="bcp14">SHALL</span>", "<span class="bcp14">SHALL NOT</span>", "<span class="bcp14">SHOULD</span>", "<span class="bcp14">SHOULD NOT</span>", "<span class="bcp14">RECOMMENDED</span>", "<span class="bcp14">NOT RECOMMENDED</span>",
+"<span class="bcp14">MAY</span>", and "<span class="bcp14">OPTIONAL</span>" in this document are to be interpreted as
+described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
+appear in all capitals, as shown here.<a href="#section-1.3-1" class="pilcrow">¶</a></p>
+<p id="section-1.3-2">This document uses the following terminology from <span><a href="https://rfc-editor.org/rfc/rfc9651#section-3" class="relref">Section 3</a> of [<a href="#STRUCTURED-HEADERS" class="cite xref">STRUCTURED-HEADERS</a>]</span> to
+specify syntax and parsing: List and String.<a href="#section-1.3-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
 </div>
 <div id="problem-detail">
 <section id="section-2">
-      <h2 id="name-proposed-problem-detail">
-<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-proposed-problem-detail" class="section-name selfRef">Proposed Problem Detail</a>
+      <h2 id="name-challenge-required-problem-">
+<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-challenge-required-problem-" class="section-name selfRef">"Challenge Required" Problem Detail""</a>
       </h2>
-<p id="section-2-1">An origin must only send the "Challenge Required" problem detail (see <a href="#iana" class="auto internal xref">Section 6</a>)
-when it knows the request was not applied, even in part, and will not be
-applied. It can send the problem detail in the <code>Problem-Details</code> header field
-(<span>[<a href="#PROBLEM-HEADER" class="cite xref">PROBLEM-HEADER</a>]</span>) or as <code>application/problem+json</code> (<span>[<a href="#PROBLEM-DETAIL" class="cite xref">PROBLEM-DETAIL</a>]</span>).
-The field below is wrapped for readability.<a href="#section-2-1" class="pilcrow">¶</a></p>
-<div class="lang-http sourcecode" id="section-2-2">
+<p id="section-2-1">"Challenge Required" indicates that the client needs to complete
+a challenge before the origin can process the request. An origin can send it in
+the <code>Problem-Details</code> header field (<span>[<a href="#PROBLEM-HEADER" class="cite xref">PROBLEM-HEADER</a>]</span>) or as
+<code>application/problem+json</code> (<span>[<a href="#PROBLEM-DETAIL" class="cite xref">PROBLEM-DETAIL</a>]</span>).<a href="#section-2-1" class="pilcrow">¶</a></p>
+<p id="section-2-2">An origin <span class="bcp14">MUST NOT</span> send "Challenge Required" unless it knows that the request
+was not applied, even in part, and will not be applied.<a href="#section-2-2" class="pilcrow">¶</a></p>
+<p id="section-2-3">An origin can include an <code>instance</code> member (<span><a href="https://rfc-editor.org/rfc/rfc9457#section-3.1.5" class="relref">Section 3.1.5</a> of [<a href="#PROBLEM-DETAIL" class="cite xref">PROBLEM-DETAIL</a>]</span>)
+to identify the challenge (<a href="#problem-resolved" class="auto internal xref">Section 3</a>).<a href="#section-2-3" class="pilcrow">¶</a></p>
+<p id="section-2-4">For example, it might look as follow<a href="#section-2-4" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-2-5">
 <pre>
 Problem-Details: type="https://todo.example/challenge-required",
   title=%"Challenge Required",
   instance="/c/arbitrary-id"
-</pre><a href="#section-2-2" class="pilcrow">¶</a>
+</pre><a href="#section-2-5" class="pilcrow">¶</a>
 </div>
-<div class="lang-json sourcecode" id="section-2-3">
+<div class="lang-json sourcecode" id="section-2-6">
 <pre>
 {
   "type": "https://todo.example/challenge-required",
@@ -1313,14 +1421,14 @@ Problem-Details: type="https://todo.example/challenge-required",
   "detail": "Please solve the CAPTCHA and retry the request.",
   "instance": "/c/arbitrary-id"
 }
-</pre><a href="#section-2-3" class="pilcrow">¶</a>
+</pre><a href="#section-2-6" class="pilcrow">¶</a>
 </div>
-<p id="section-2-4">For testing purposes, a publicly accessible placeholder URL is available at
-<a href="https://thibmeu.github.io/draft-authors-httpbis-challenge-problem-detail/challenge-required.json">https://thibmeu.github.io/draft-authors-httpbis-challenge-problem-detail/challenge-required.json</a>.<a href="#section-2-4" class="pilcrow">¶</a></p>
-<p id="section-2-5">403 (Forbidden) is generally appropriate for "Challenge Required". An origin
+<p id="section-2-7">For testing purposes, a publicly accessible placeholder URL is available at
+<a href="https://thibmeu.github.io/draft-authors-httpbis-challenge-problem-detail/challenge-required.json">https://thibmeu.github.io/draft-authors-httpbis-challenge-problem-detail/challenge-required.json</a>.<a href="#section-2-7" class="pilcrow">¶</a></p>
+<p id="section-2-8">403 (Forbidden) is generally appropriate for "Challenge Required". An origin
 might use 429 (Too Many Requests) when rate limiting, or 303 (See Other) to
-redirect a POST to a challenge page retrieved with GET.<a href="#section-2-5" class="pilcrow">¶</a></p>
-<p id="section-2-6">Challenges are commonly served as an HTML interstitial, an iframe, or a redirect
+redirect a POST to a challenge page retrieved with GET.<a href="#section-2-8" class="pilcrow">¶</a></p>
+<p id="section-2-9">Challenges are commonly served as an HTML interstitial, an iframe, or a redirect
 (3xx) to a challenge page. In these cases the response body is used by the
 challenge or ignored on redirect, so the <code>Problem-Details</code>
 header is used. On a redirect, <code>Problem-Details</code> goes on the initial 3xx
@@ -1328,43 +1436,39 @@ response to the unapplied request, even if the client follows the redirect
 with a GET. This assumes a client that can inspect intermediate responses.
 Browser scripts using <code>fetch()</code> (<span>[<a href="#FETCH" class="cite xref">FETCH</a>]</span>) see only the final response when
 following redirects automatically. With <code>redirect: "manual"</code>, the redirect
-response is opaque. Neither mode exposes fields on the redirect to script.<a href="#section-2-6" class="pilcrow">¶</a></p>
-<p id="section-2-7">A problem detail qualifies the response's status code (<span><a href="https://rfc-editor.org/rfc/rfc9457#section-1" class="relref">Section 1</a> of [<a href="#PROBLEM-DETAIL" class="cite xref">PROBLEM-DETAIL</a>]</span>,
-<span><a href="https://datatracker.ietf.org/doc/html/draft-nottingham-problem-header-01#section-1" class="relref">Section 1</a> of [<a href="#PROBLEM-HEADER" class="cite xref">PROBLEM-HEADER</a>]</span>). Chained proxies cannot each add a separate
-problem to the same <code>Problem-Details</code> dictionary.<a href="#section-2-7" class="pilcrow">¶</a></p>
-<p id="section-2-8">Responses carrying "Challenge Required" must include
-<code>Cache-Control: no-store</code> (<span><a href="https://rfc-editor.org/rfc/rfc9111#section-5.2.2.5" class="relref">Section 5.2.2.5</a> of [<a href="#RFC9111" class="cite xref">RFC9111</a>]</span>) to prevent caches
-from reusing a client's challenge for another request.<a href="#section-2-8" class="pilcrow">¶</a></p>
-<p id="section-2-9">Even without <code>instance</code> or automatic replay, this problem detail is useful on
+response is opaque. Neither mode exposes fields on the redirect to script.<a href="#section-2-9" class="pilcrow">¶</a></p>
+<p id="section-2-10">A problem detail qualifies the response's status code (<span><a href="https://rfc-editor.org/rfc/rfc9457#section-1" class="relref">Section 1</a> of [<a href="#PROBLEM-DETAIL" class="cite xref">PROBLEM-DETAIL</a>]</span>). Multiple hops on the response path cannot each add a separate
+problem to the same "problem detail".<a href="#section-2-10" class="pilcrow">¶</a></p>
+<p id="section-2-11">Responses carrying "Challenge Required" <span class="bcp14">MUST</span> include
+<code>Cache-Control: no-store</code> (<span><a href="https://rfc-editor.org/rfc/rfc9111#section-5.2.2.5" class="relref">Section 5.2.2.5</a> of [<a href="#HTTP-CACHE" class="cite xref">HTTP-CACHE</a>]</span>) to prevent caches
+from reusing a client's challenge for another request.<a href="#section-2-11" class="pilcrow">¶</a></p>
+<p id="section-2-12">Even without <code>instance</code> or automatic replay, this problem detail is useful on
 its own. Clients know the request was not applied, and tooling can distinguish
-challenges from permanent errors.<a href="#section-2-9" class="pilcrow">¶</a></p>
+challenges from permanent errors.<a href="#section-2-12" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="signalling-challenge-resolution-with-problem-resolved">
+<div id="problem-resolved">
 <section id="section-3">
-      <h2 id="name-signalling-challenge-resolu">
-<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-signalling-challenge-resolu" class="section-name selfRef">Signalling Challenge Resolution with <code>Problem-Resolved</code></a>
+      <h2 id="name-problem-resolved-to-signal-">
+<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-problem-resolved-to-signal-" class="section-name selfRef"><code>Problem-Resolved</code> to Signal Challenge Resolution</a>
       </h2>
-<p id="section-3-1"><code>Problem-Resolved: "&lt;instance&gt;", ...</code> is a Structured Field List of Strings
-(<span><a href="https://rfc-editor.org/rfc/rfc9651#section-3" class="relref">Section 3</a> of [<a href="#RFC9651" class="cite xref">RFC9651</a>]</span>) that an origin sends to signal that one or more
-challenges identified by <code>instance</code> have been resolved.<a href="#section-3-1" class="pilcrow">¶</a></p>
-<p id="section-3-2">The optional <code>instance</code> member identifies a particular challenge
-(<span><a href="https://rfc-editor.org/rfc/rfc9457#section-3.1.5" class="relref">Section 3.1.5</a> of [<a href="#PROBLEM-DETAIL" class="cite xref">PROBLEM-DETAIL</a>]</span>). It need not be dereferenceable. For example,
-if a client has two challenges pending across tabs, a successful response to
-<code>/verify</code> alone does not tell it which challenge was resolved. Repeating the
-<code>instance</code> in <code>Problem-Resolved</code> does.<a href="#section-3-2" class="pilcrow">¶</a></p>
-<p id="section-3-3"><code>Problem-Resolved</code> only signals that a particular challenge has been resolved.
-It neither instructs the client to retry nor guarantees that a subsequent
-request will succeed. <a href="#replay" class="auto internal xref">Appendix A</a> discusses optional request replay.<a href="#section-3-3" class="pilcrow">¶</a></p>
-<p id="section-3-4">An origin that signals resolution must use an absolute URI or an absolute
-path for <code>instance</code> and repeat that value unchanged in <code>Problem-Resolved</code>.
-The client compares the strings exactly. It must ignore signals from any
-origin other than the one that issued the challenge
-(<span><a href="https://rfc-editor.org/rfc/rfc9110#section-4.3.1" class="relref">Section 4.3.1</a> of [<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>), even after a redirect.<a href="#section-3-4" class="pilcrow">¶</a></p>
-<p id="section-3-5">Responses carrying <code>Problem-Resolved</code> must also include
-<code>Cache-Control: no-store</code>. Otherwise, a cache could reuse a stale resolution
-signal. For example, 204 (No Content) is heuristically cacheable
-(<span><a href="https://rfc-editor.org/rfc/rfc9110#section-15.1" class="relref">Section 15.1</a> of [<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>).<a href="#section-3-5" class="pilcrow">¶</a></p>
+<p id="section-3-1">The <code>Problem-Resolved</code> response header field indicates that one or more
+challenges have been resolved. Its value is a List of Strings, where each String
+matches the <code>instance</code> of an earlier "Challenge Required" problem detail
+(<a href="#problem-detail" class="auto internal xref">Section 2</a>). Each <code>instance</code> <span class="bcp14">MUST</span> be an <code>absolute-URI</code> or an
+<code>absolute-path</code> (<span><a href="https://rfc-editor.org/rfc/rfc9110#section-4.1" class="relref">Section 4.1</a> of [<a href="#HTTP" class="cite xref">HTTP</a>]</span>).<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-2">An origin <span class="bcp14">MUST NOT</span> reuse an <code>instance</code> across distinct concurrent challenges
+and <span class="bcp14">MUST</span> send it unchanged in <code>Problem-Resolved</code>. A client that processes
+<code>Problem-Resolved</code> <span class="bcp14">MUST</span> ignore non-String items and <span class="bcp14">MUST</span> compare decoded
+values as exact strings without URI normalization. It <span class="bcp14">MUST</span> ignore signals
+from any origin other than the one that issued the challenge
+(<span><a href="https://rfc-editor.org/rfc/rfc9110#section-4.3.1" class="relref">Section 4.3.1</a> of [<a href="#HTTP" class="cite xref">HTTP</a>]</span>), even after a redirect.<a href="#section-3-2" class="pilcrow">¶</a></p>
+<p id="section-3-3">Responses carrying <code>Problem-Resolved</code> <span class="bcp14">MUST</span> include <code>Cache-Control: no-store</code>
+to prevent caches from reusing a stale resolution signal. For example,
+204 (No Content) is heuristically cacheable (<span><a href="https://rfc-editor.org/rfc/rfc9110#section-15.1" class="relref">Section 15.1</a> of [<a href="#HTTP" class="cite xref">HTTP</a>]</span>).<a href="#section-3-3" class="pilcrow">¶</a></p>
+<p id="section-3-4"><code>Problem-Resolved</code> does not instruct the client to retry or guarantee that
+a subsequent request will succeed. <a href="#replay" class="auto internal xref">Appendix A</a> discusses optional request
+replay.<a href="#section-3-4" class="pilcrow">¶</a></p>
 <div id="same-origin-example-without-replay">
 <section id="section-3.1">
         <h3 id="name-same-origin-example-without">
@@ -1439,13 +1543,10 @@ HTML, vendor headers, and the post-challenge response.<a href="#section-4-1.1.2.
 <li class="normal" id="section-4-1.2.2.1">
               <p id="section-4-1.2.2.1.1">For the site, alice.example could send the instance ID to bob.example, which
 would return it within <code>Problem-Resolved</code>. Redirects during the challenge
-flow are allowed, but the instance must be bound to the challenged origin
-(<span><a href="https://rfc-editor.org/rfc/rfc9110#section-4.3.1" class="relref">Section 4.3.1</a> of [<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>) and possibly more. That binding does not
-follow redirects, and clients must ignore <code>Problem-Resolved</code> values from
-other origins.<a href="#section-4-1.2.2.1.1" class="pilcrow">¶</a></p>
-</li>
-            <li class="normal" id="section-4-1.2.2.2">
-              <p id="section-4-1.2.2.2.1">For the client, there is no advantage.<a href="#section-4-1.2.2.2.1" class="pilcrow">¶</a></p>
+flow are allowed, but the instance is bound to the challenged origin
+(<span><a href="https://rfc-editor.org/rfc/rfc9110#section-4.3.1" class="relref">Section 4.3.1</a> of [<a href="#HTTP" class="cite xref">HTTP</a>]</span>) and possibly more. That binding does not
+follow redirects, and clients ignore <code>Problem-Resolved</code> values from other
+origins (<a href="#problem-resolved" class="auto internal xref">Section 3</a>).<a href="#section-4-1.2.2.1.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </li>
@@ -1453,9 +1554,9 @@ other origins.<a href="#section-4-1.2.2.1.1" class="pilcrow">¶</a></p>
           <p id="section-4-1.3.1">False "not applied" signals<a href="#section-4-1.3.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4-1.3.2.1">
-              <p id="section-4-1.3.2.1.1">An origin must not emit "Challenge Required" if the request might have
-been partially or fully applied, or clients could double-apply a
-non-idempotent request.<a href="#section-4-1.3.2.1.1" class="pilcrow">¶</a></p>
+              <p id="section-4-1.3.2.1.1">As required in <a href="#problem-detail" class="auto internal xref">Section 2</a>, an origin does not emit "Challenge
+Required" if the request might have been partially or fully applied, or
+clients could double-apply a non-idempotent request.<a href="#section-4-1.3.2.1.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </li>
@@ -1464,20 +1565,22 @@ non-idempotent request.<a href="#section-4-1.3.2.1.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4-1.4.2.1">
               <p id="section-4-1.4.2.1.1"><code>Problem-Resolved</code> does not authorize a specific request payload or
-guarantee that a subsequent request will succeed. Origins should not
-implicitly trust a replayed request. Normal WAF, authorization, and
-security checks still apply in case a client replays a different request.<a href="#section-4-1.4.2.1.1" class="pilcrow">¶</a></p>
+guarantee that a subsequent request will succeed. Receipt of
+<code>Problem-Resolved</code> does not exempt subsequent requests from the origin's
+normal WAF, authorization, and security checks.<a href="#section-4-1.4.2.1.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </li>
         <li id="section-4-1.5">
-          <p id="section-4-1.5.1">Caching and single-use enforcement<a href="#section-4-1.5.1" class="pilcrow">¶</a></p>
+          <p id="section-4-1.5.1">Caching is not a security boundary<a href="#section-4-1.5.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4-1.5.2.1">
               <p id="section-4-1.5.2.1.1">Sending <code>Cache-Control: no-store</code> prevents compliant caches from storing
 or sharing challenge responses and resolution signals, but it is not a
-security boundary. Origins must enforce single-use consumption, challenge
-expiry, and per-client validation server-side.<a href="#section-4-1.5.2.1.1" class="pilcrow">¶</a></p>
+security boundary. Origins <span class="bcp14">MUST</span> enforce the validity, expiration,
+client-binding, and replay-protection requirements of their chosen
+challenge mechanism independently of HTTP caching directives and
+<code>Problem-Resolved</code>.<a href="#section-4-1.5.2.1.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </li>
@@ -1491,17 +1594,35 @@ expiry, and per-client validation server-side.<a href="#section-4-1.5.2.1.1" cla
       </h2>
 <ol start="1" type="1" class="normal type-1" id="section-5-1">
 <li id="section-5-1.1">
-          <p id="section-5-1.1.1">Tracking across requests through a new mechanism (yay)<a href="#section-5-1.1.1" class="pilcrow">¶</a></p>
+          <p id="section-5-1.1.1">Correlation via <code>instance</code> identifiers<a href="#section-5-1.1.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-5-1.1.2.1">
-              <p id="section-5-1.1.2.1.1">As an origin, I provide an instance ID at time t = 0 while storing the
-original request. At time t = 1, I send a Problem-Resolved. If the client
-is able to provide the request, I know it's the same client. That's the
-point of a challenge though.<a href="#section-5-1.1.2.1.1" class="pilcrow">¶</a></p>
+              <p id="section-5-1.1.2.1.1">An <code>instance</code> identifier links a challenged request to a subsequent
+<code>Problem-Resolved</code> response. If processing a matching <code>Problem-Resolved</code>
+value causes observable client behaviour, an origin might infer that the
+client retained state from an earlier challenge. Even without request
+replay, predictable or long-lived <code>instance</code> values could be misused to
+correlate client activity beyond the scope of a single challenge.<a href="#section-5-1.1.2.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-5-1.1.2.2">
-              <p id="section-5-1.1.2.2.1">Pending instances should be partitioned like other site state and cleared
-when cookies or site data are cleared.<a href="#section-5-1.1.2.2.1" class="pilcrow">¶</a></p>
+              <p id="section-5-1.1.2.2.1">Origins <span class="bcp14">SHOULD NOT</span> embed persistent user identifiers in <code>instance</code> values
+or reuse them across unrelated sessions.<a href="#section-5-1.1.2.2.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+</li>
+        <li id="section-5-1.2">
+          <p id="section-5-1.2.1">Lifetime, partitioning, and clearing<a href="#section-5-1.2.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-5-1.2.2.1">
+              <p id="section-5-1.2.2.1.1">Clients that retain pending <code>instance</code> state <span class="bcp14">SHOULD</span> keep it short-lived,
+discarding entries once resolved, superseded, or expired.<a href="#section-5-1.2.2.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-5-1.2.2.2">
+              <p id="section-5-1.2.2.2.1">Clients <span class="bcp14">SHOULD</span> partition pending <code>instance</code> state along the same
+boundaries as other site state (for example, top-level site storage
+partitioning in browsers) so that embedded origins cannot correlate
+activity across sites, and <span class="bcp14">SHOULD</span> clear pending <code>instance</code> state when
+cookies or site data are cleared.<a href="#section-5-1.2.2.2.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </li>
@@ -1532,6 +1653,14 @@ in the HTTP Field Name Registry.<a href="#section-6-1" class="pilcrow">¶</a></p
 <a href="#section-7.1" class="section-number selfRef">7.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
+<dt id="HTTP">[HTTP]</dt>
+        <dd>
+<span class="refAuthor">Fielding, R., Ed.</span>, <span class="refAuthor">Nottingham, M., Ed.</span>, and <span class="refAuthor">J. Reschke, Ed.</span>, <span class="refTitle">"HTTP Semantics"</span>, <span class="seriesInfo">STD 97</span>, <span class="seriesInfo">RFC 9110</span>, <span class="seriesInfo">DOI 10.17487/RFC9110</span>, <time datetime="2022-06" class="refDate">June 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9110">https://www.rfc-editor.org/rfc/rfc9110</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="HTTP-CACHE">[HTTP-CACHE]</dt>
+        <dd>
+<span class="refAuthor">Fielding, R., Ed.</span>, <span class="refAuthor">Nottingham, M., Ed.</span>, and <span class="refAuthor">J. Reschke, Ed.</span>, <span class="refTitle">"HTTP Caching"</span>, <span class="seriesInfo">STD 98</span>, <span class="seriesInfo">RFC 9111</span>, <span class="seriesInfo">DOI 10.17487/RFC9111</span>, <time datetime="2022-06" class="refDate">June 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9111">https://www.rfc-editor.org/rfc/rfc9111</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="PROBLEM-DETAIL">[PROBLEM-DETAIL]</dt>
         <dd>
 <span class="refAuthor">Nottingham, M.</span>, <span class="refAuthor">Wilde, E.</span>, and <span class="refAuthor">S. Dalal</span>, <span class="refTitle">"Problem Details for HTTP APIs"</span>, <span class="seriesInfo">RFC 9457</span>, <span class="seriesInfo">DOI 10.17487/RFC9457</span>, <time datetime="2023-07" class="refDate">July 2023</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9457">https://www.rfc-editor.org/rfc/rfc9457</a>&gt;</span>. </dd>
@@ -1540,7 +1669,15 @@ in the HTTP Field Name Registry.<a href="#section-6-1" class="pilcrow">¶</a></p
         <dd>
 <span class="refAuthor">Nottingham, M.</span>, <span class="refTitle">"The Problem-Details HTTP Header Field"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-nottingham-problem-header-01</span>, <time datetime="2026-12-06" class="refDate">6 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-nottingham-problem-header-01">https://datatracker.ietf.org/doc/html/draft-nottingham-problem-header-01</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="RFC9651">[RFC9651]</dt>
+<dt id="RFC2119">[RFC2119]</dt>
+        <dd>
+<span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8174">[RFC8174]</dt>
+        <dd>
+<span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="STRUCTURED-HEADERS">[STRUCTURED-HEADERS]</dt>
       <dd>
 <span class="refAuthor">Nottingham, M.</span> and <span class="refAuthor">P. Kamp</span>, <span class="refTitle">"Structured Field Values for HTTP"</span>, <span class="seriesInfo">RFC 9651</span>, <span class="seriesInfo">DOI 10.17487/RFC9651</span>, <time datetime="2024-09" class="refDate">September 2024</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9651">https://www.rfc-editor.org/rfc/rfc9651</a>&gt;</span>. </dd>
 <dd class="break"></dd>
@@ -1553,6 +1690,14 @@ in the HTTP Field Name Registry.<a href="#section-6-1" class="pilcrow">¶</a></p
 <a href="#section-7.2" class="section-number selfRef">7.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
+<dt id="DPOP">[DPOP]</dt>
+        <dd>
+<span class="refAuthor">Fett, D.</span>, <span class="refAuthor">Campbell, B.</span>, <span class="refAuthor">Bradley, J.</span>, <span class="refAuthor">Lodderstedt, T.</span>, <span class="refAuthor">Jones, M.</span>, and <span class="refAuthor">D. Waite</span>, <span class="refTitle">"OAuth 2.0 Demonstrating Proof of Possession (DPoP)"</span>, <span class="seriesInfo">RFC 9449</span>, <span class="seriesInfo">DOI 10.17487/RFC9449</span>, <time datetime="2023-09" class="refDate">September 2023</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9449">https://www.rfc-editor.org/rfc/rfc9449</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="EARLY">[EARLY]</dt>
+        <dd>
+<span class="refAuthor">Thomson, M.</span>, <span class="refAuthor">Nottingham, M.</span>, and <span class="refAuthor">W. Tarreau</span>, <span class="refTitle">"Using Early Data in HTTP"</span>, <span class="seriesInfo">RFC 8470</span>, <span class="seriesInfo">DOI 10.17487/RFC8470</span>, <time datetime="2018-09" class="refDate">September 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8470">https://www.rfc-editor.org/rfc/rfc8470</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="FETCH">[FETCH]</dt>
         <dd>
 <span class="refAuthor">WHATWG</span>, <span class="refTitle">"Fetch Standard"</span>, <span>n.d.</span>, <span>&lt;<a href="https://fetch.spec.whatwg.org/">https://fetch.spec.whatwg.org/</a>&gt;</span>. </dd>
@@ -1569,23 +1714,7 @@ in the HTTP Field Name Registry.<a href="#section-6-1" class="pilcrow">¶</a></p
         <dd>
 <span class="refAuthor">Frindell, A.</span>, <span class="refTitle">"Partial POST Replay"</span>, <time datetime="2019-04" class="refDate">April 2019</time>, <span>&lt;<a href="https://github.com/HTTPWorkshop/workshop2019/blob/main/talks/frindell-partialpostreplay.pdf">https://github.com/HTTPWorkshop/workshop2019/blob/main/talks/frindell-partialpostreplay.pdf</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="RFC8470">[RFC8470]</dt>
-        <dd>
-<span class="refAuthor">Thomson, M.</span>, <span class="refAuthor">Nottingham, M.</span>, and <span class="refAuthor">W. Tarreau</span>, <span class="refTitle">"Using Early Data in HTTP"</span>, <span class="seriesInfo">RFC 8470</span>, <span class="seriesInfo">DOI 10.17487/RFC8470</span>, <time datetime="2018-09" class="refDate">September 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8470">https://www.rfc-editor.org/rfc/rfc8470</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="RFC9110">[RFC9110]</dt>
-        <dd>
-<span class="refAuthor">Fielding, R., Ed.</span>, <span class="refAuthor">Nottingham, M., Ed.</span>, and <span class="refAuthor">J. Reschke, Ed.</span>, <span class="refTitle">"HTTP Semantics"</span>, <span class="seriesInfo">STD 97</span>, <span class="seriesInfo">RFC 9110</span>, <span class="seriesInfo">DOI 10.17487/RFC9110</span>, <time datetime="2022-06" class="refDate">June 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9110">https://www.rfc-editor.org/rfc/rfc9110</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="RFC9111">[RFC9111]</dt>
-        <dd>
-<span class="refAuthor">Fielding, R., Ed.</span>, <span class="refAuthor">Nottingham, M., Ed.</span>, and <span class="refAuthor">J. Reschke, Ed.</span>, <span class="refTitle">"HTTP Caching"</span>, <span class="seriesInfo">STD 98</span>, <span class="seriesInfo">RFC 9111</span>, <span class="seriesInfo">DOI 10.17487/RFC9111</span>, <time datetime="2022-06" class="refDate">June 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9111">https://www.rfc-editor.org/rfc/rfc9111</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="RFC9449">[RFC9449]</dt>
-        <dd>
-<span class="refAuthor">Fett, D.</span>, <span class="refAuthor">Campbell, B.</span>, <span class="refAuthor">Bradley, J.</span>, <span class="refAuthor">Lodderstedt, T.</span>, <span class="refAuthor">Jones, M.</span>, and <span class="refAuthor">D. Waite</span>, <span class="refTitle">"OAuth 2.0 Demonstrating Proof of Possession (DPoP)"</span>, <span class="seriesInfo">RFC 9449</span>, <span class="seriesInfo">DOI 10.17487/RFC9449</span>, <time datetime="2023-09" class="refDate">September 2023</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9449">https://www.rfc-editor.org/rfc/rfc9449</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="RFC9577">[RFC9577]</dt>
+<dt id="PRIVACYPASS-HTTP">[PRIVACYPASS-HTTP]</dt>
       <dd>
 <span class="refAuthor">Pauly, T.</span>, <span class="refAuthor">Valdez, S.</span>, and <span class="refAuthor">C. A. Wood</span>, <span class="refTitle">"The Privacy Pass HTTP Authentication Scheme"</span>, <span class="seriesInfo">RFC 9577</span>, <span class="seriesInfo">DOI 10.17487/RFC9577</span>, <time datetime="2024-06" class="refDate">June 2024</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9577">https://www.rfc-editor.org/rfc/rfc9577</a>&gt;</span>. </dd>
 <dd class="break"></dd>
@@ -1608,7 +1737,7 @@ POST, how does the browser know to discard its buffered copy?<a href="#appendix-
       </ul>
 <ul class="normal ulEmpty">
 <li class="normal ulEmpty" id="appendix-A-2.1">
-          <p id="appendix-A-2.1.1"><strong>Editor's note:</strong> There is a weird imbalance here. The client has sent a
+          <p id="appendix-A-2.1.1"><strong>Editor's note (bis):</strong> There is a weird imbalance here. The client has sent a
 POST and may have discarded the form data. At the same time, the origin does
 not want to keep the request while the user solves the challenge. Moving
 buffering to the client avoids origin-side workarounds, though recomputing
@@ -1619,12 +1748,12 @@ time-sensitive fields like timestamps remains a caveat.<a href="#appendix-A-2.1.
 request content until it receives the response. If the origin sends
 "Challenge Required" with an <code>instance</code>, the client can buffer the request
 keyed by the challenged origin and <code>instance</code>.<a href="#appendix-A-3" class="pilcrow">¶</a></p>
-<p id="appendix-A-4">The client may replay the request only if a <code>Problem-Resolved</code> value matches
+<p id="appendix-A-4">The client can replay the request only if a <code>Problem-Resolved</code> value matches
 exactly one pending request, the entry is still valid, and local policy
-permits retry. The client must remove the entry as part of matching it,
+permits retry. The client needs to remove the entry as part of matching it,
 before sending the retry. This prevents a second signal from triggering
 another replay.<a href="#appendix-A-4" class="pilcrow">¶</a></p>
-<p id="appendix-A-5">Clients should discard buffered requests after 10 minutes, limit their
+<p id="appendix-A-5">Clients ought to discard buffered requests after 10 minutes, limit their
 size, cap pending instances per origin, and cap replay attempts to avoid
 loops and memory exhaustion.<a href="#appendix-A-5" class="pilcrow">¶</a></p>
 <ul class="normal ulEmpty">
@@ -1636,10 +1765,10 @@ How browsers should attach updated cookies to a buffered request is an open
 question.<a href="#appendix-A-6.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-A-7">The example below uses 303 (See Other) (<span><a href="https://rfc-editor.org/rfc/rfc9110#section-15.4.4" class="relref">Section 15.4.4</a> of [<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>) to
+<p id="appendix-A-7">The example below uses 303 (See Other) (<span><a href="https://rfc-editor.org/rfc/rfc9110#section-15.4.4" class="relref">Section 15.4.4</a> of [<a href="#HTTP" class="cite xref">HTTP</a>]</span>) to
 redirect the client to a challenge provider and back. As in <a href="#problem-detail" class="auto internal xref">Section 2</a>,
 the client needs access to intermediate responses to see both fields.<a href="#appendix-A-7" class="pilcrow">¶</a></p>
-<span id="name-cross-origin-redirect-chall"></span><figure id="figure-1">
+<span id="name-cross-origin-redirect-chall"></span><figure id="figure-2">
         <div id="appendix-A-8.1">
           <div class="alignLeft art-svg artwork" id="appendix-A-8.1.1">
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" height="512" width="560" viewBox="0 0 560 512" class="diagram" text-anchor="middle" font-family="monospace" font-size="13px" stroke-linecap="round">
@@ -1733,7 +1862,7 @@ the client needs access to intermediate responses to see both fields.<a href="#a
             </svg><a href="#appendix-A-8.1.1" class="pilcrow">¶</a>
 </div>
 </div>
-<figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
+<figcaption><a href="#figure-2" class="selfRef">Figure 2</a>:
 <a href="#name-cross-origin-redirect-chall" class="selfRef">Cross-origin redirect challenge and replay</a>
         </figcaption></figure>
 <p id="appendix-A-9">If the completion response includes both <code>Problem-Resolved</code> and a fallback
@@ -1795,27 +1924,23 @@ facilitate measurements and further improve the ecosystem.<a href="#appendix-B-1
 <p id="appendix-D-2">draft-authors-httpbis-challenge-problem-detail-02<a href="#appendix-D-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-D-3.1">
-          <p id="appendix-D-3.1.1">Moving PROBLEM-HEADER to normative, and rename references to RFC9457 as
-PROBLEM-DETAIL for readability.<a href="#appendix-D-3.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-D-3.1.1">Move <code>PROBLEM-HEADER</code> to normative, adopt BCP 14 keywords, and rename
+RFC references to readable names.<a href="#appendix-D-3.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-D-3.2">
-          <p id="appendix-D-3.2.1">Explain relationship to HTTP authentication (401, <code>WWW-Authenticate</code>, and
-Privacy Pass).<a href="#appendix-D-3.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-D-3.2.1">Add an overview diagram in Section 1 and explain the relationship to HTTP
+authentication (401, <code>WWW-Authenticate</code>, Privacy Pass).<a href="#appendix-D-3.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-D-3.3">
-          <p id="appendix-D-3.3.1">Reframe Section 3 around signalling challenge resolution with
-<code>Problem-Resolved</code>, move replay guidance to an appendix, and add a
-same-origin GET -&gt; 403 -&gt; 204 example without replay.<a href="#appendix-D-3.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-D-3.3.1">Reframe Section 3 around <code>Problem-Resolved</code> with a same-origin example,
+require concurrent <code>instance</code> uniqueness, and move optional replay to
+Appendix A (using 303 in Figure 2).<a href="#appendix-D-3.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-D-3.4">
-          <p id="appendix-D-3.4.1">Clarify intermediate redirect visibility, <code>fetch()</code> limitations including
-opaque manual redirects, and use 303 in Figure 1 where POST to GET
-conversion is intended.<a href="#appendix-D-3.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-D-3.4.1">Clarify redirect visibility and <code>fetch()</code> limitations.<a href="#appendix-D-3.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-D-3.5">
-          <p id="appendix-D-3.5.1">Strengthen <code>Cache-Control: no-store</code>, non-application, and origin-binding
-requirements, and distinguish HTTP caching from origin-side single-use
-enforcement.<a href="#appendix-D-3.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-D-3.5.1">Tighten <code>Cache-Control: no-store</code> and Security/Privacy Considerations.<a href="#appendix-D-3.5.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <p id="appendix-D-4">draft-authors-httpbis-challenge-problem-detail-01<a href="#appendix-D-4" class="pilcrow">¶</a></p>
