@@ -162,7 +162,7 @@ not applied without defining a new authentication scheme.
 This document uses the following terminology from {{Section 3 of STRUCTURED-HEADERS}} to
 specify syntax and parsing: List and String.
 
-# "Challenge Required" Problem Detail"" {#problem-detail}
+# "Challenge Required" Problem Detail {#problem-detail}
 
 "Challenge Required" indicates that the client needs to complete
 a challenge before the origin can process the request. An origin can send it in
@@ -175,7 +175,7 @@ was not applied, even in part, and will not be applied.
 An origin can include an `instance` member ({{Section 3.1.5 of PROBLEM-DETAIL}})
 to identify the challenge ({{problem-resolved}}).
 
-For example, it might look as follow
+For example, the problem detail can be presented as follows:
 
 ~~~ http
 Problem-Details: type="https://todo.example/challenge-required",
