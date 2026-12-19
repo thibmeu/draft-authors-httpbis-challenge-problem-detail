@@ -446,6 +446,20 @@ chooses to replay it does so instead of following the fallback redirect.
 
 TODO
 
+{::comment}
+The editor would also like to thank the following individuals (listed in alphabetical order) for feedback, insight, and implementation of this document -
+
+Pending permission to acknowledge. Add to the list above once each has agreed.
+
+Antun Jurkovic,
+Watson Ladd,
+Yunpeng Li,
+Miguel de Moura,
+Tommy Pauly,
+Rim Vilgalys,
+Benedikt Christoph Wolters
+{:/comment}
+
 # Changelog
 {:numbered="false"}
 
