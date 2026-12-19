@@ -21,16 +21,15 @@ author:
     email: ot-ietf@thibault.uk
 
 normative:
+  HTTP: RFC9110
+  HTTP-CACHE: RFC9111
   PROBLEM-DETAIL: RFC9457
   PROBLEM-HEADER: I-D.nottingham-problem-header
-  RFC9651:
+  STRUCTURED-HEADERS: RFC9651
 
 informative:
-  RFC8470:
-  RFC9110:
-  RFC9111:
-  RFC9449:
-  RFC9577:
+  DPOP: RFC9449
+  EARLY: RFC8470
   FETCH:
     title: "Fetch Standard"
     target: "https://fetch.spec.whatwg.org/"
@@ -48,6 +47,7 @@ informative:
     author:
       - fullname: Alan Frindell
     date: April 2019
+  PRIVACYPASS-HTTP: RFC9577
 ...
 
 --- abstract
@@ -69,20 +69,53 @@ complete a proof of work. This creates issues when the request is non-idempotent
 For instance, a client makes a POST that charges a credit card. If the origin
 challenges the client before applying the POST, how does the client know
 whether the request was applied, or if it can safely retry
-({{Section 9.2.2 of RFC9110}})? Similarly, if an OPTIONS request or a fetch with
+({{Section 9.2.2 of HTTP}})? Similarly, if an OPTIONS request or a fetch with
 `Accept: image/png` gets an HTML challenge page back, what is the client
 supposed to do with it ({{Section 1 of PROBLEM-DETAIL}})?
 
 Some responses already tell the client how to retry. A DPoP challenge asks for a
-fresh proof with the supplied nonce ({{Section 9 of RFC9449}}). With 425 Too
-Early, the client can retry after the TLS handshake ({{Section 5.2 of RFC8470}}).
-Can an origin tell the client just as clearly when to retry after a challenge of
-its own?
+fresh proof with the supplied nonce ({{Section 9 of DPOP}}). With 425 (Too
+Early), the client can retry after the TLS handshake ({{Section 5.2 of EARLY}}).
+Can an origin similarly indicate that a request was challenged and subsequently
+signal when that challenge has been resolved?
+
+This document defines two origin-to-client signals: (1) the "Challenge Required"
+problem detail ({{problem-detail}}) to indicate that a request was not applied,
+and (2) the `Problem-Resolved` response header field ({{problem-resolved}}) to
+indicate when a previously identified challenge instance has been resolved (for
+example, so a client can update application state or dismiss a challenge UI).
+{{fig-overview}} illustrates the boundary of these signals.
+
+~~~aasvg
++--------+                                             +--------+
+| Client |                                             | Origin |
++---+----+                                             +---+----+
+    |                                                      |
+    +--- HTTP request ------------------------------------>|
+    |                                                      |
+    |<== Challenge Required ===============================+
+    |    Problem-Details (or application/problem+json)     |
+    |      type="...challenge-required"                    |
+    |      instance="/c/123" (optional)                    |
+    |    (request was not and will not be applied)         |
+    |                                                      |
+    |    .--------------------------------------------.    |
+    |    | Challenge interaction                      |    |
+    |    '--------------------------------------------'    |
+    |                                                      |
+ .-- optional resolution signal (requires instance) ------------.
+ |  |                                                      |    |
+ |  |<== Problem-Resolved: "/c/123" =======================+    |
+ |  |    (subsequent HTTP response; same origin)           |    |
+ |  |                                                      |    |
+ '--------------------------------------------------------------'
+~~~
+{: #fig-overview title="Challenge and resolution signals"}
 
 An orthogonal approach is `Idempotency-Key` ({{IDEMPOTENCY-KEY}}), where the
 client knows ahead of time that an endpoint supports idempotency keys and
 attaches one so the origin can deduplicate retries of an applied request. Here,
-the client has no foreknowledge that a challenge will occur, and the origin
+the client has no knowledge that a challenge will occur, and the origin
 signals that the request was never applied in the first place.
 
 ## Existing Challenge Deployments
@@ -112,23 +145,37 @@ standard signal for clients:
 
 HTTP already defines a challenge-response framework using the 401
 (Unauthorized) status code and the `WWW-Authenticate` header field
-({{Section 11 of RFC9110}}, {{Section 15.5.2 of RFC9110}}), including
-challenge-based schemes such as Privacy Pass ({{RFC9577}}). Where both client
+({{Section 11 of HTTP}}, {{Section 15.5.2 of HTTP}}), including
+challenge-based schemes such as Privacy Pass ({{PRIVACYPASS-HTTP}}). Where both client
 and origin support an HTTP authentication scheme, 401 and `WWW-Authenticate`
 provide a direct mechanism for issuing and answering challenges.
 
-A 401 response already indicates that the request was not applied. Many
-deployments instead use an interstitial or widget and set a clearance cookie
+While a 401 response indeed indicates that the request was not applied, many
+deployments use an interstitial or widget and set a clearance cookie
 on completion. "Challenge Required" lets them signal that the request was
 not applied without defining a new authentication scheme.
 
-# Proposed Problem Detail {#problem-detail}
+## Conventions and Definitions
 
-An origin must only send the "Challenge Required" problem detail (see {{iana}})
-when it knows the request was not applied, even in part, and will not be
-applied. It can send the problem detail in the `Problem-Details` header field
-({{PROBLEM-HEADER}}) or as `application/problem+json` ({{PROBLEM-DETAIL}}).
-The field below is wrapped for readability.
+{::boilerplate bcp14-tagged}
+
+This document uses the following terminology from {{Section 3 of STRUCTURED-HEADERS}} to
+specify syntax and parsing: List and String.
+
+# "Challenge Required" Problem Detail"" {#problem-detail}
+
+"Challenge Required" indicates that the client needs to complete
+a challenge before the origin can process the request. An origin can send it in
+the `Problem-Details` header field ({{PROBLEM-HEADER}}) or as
+`application/problem+json` ({{PROBLEM-DETAIL}}).
+
+An origin MUST NOT send "Challenge Required" unless it knows that the request
+was not applied, even in part, and will not be applied.
+
+An origin can include an `instance` member ({{Section 3.1.5 of PROBLEM-DETAIL}})
+to identify the challenge ({{problem-resolved}}).
+
+For example, it might look as follow
 
 ~~~ http
 Problem-Details: type="https://todo.example/challenge-required",
@@ -162,44 +209,39 @@ Browser scripts using `fetch()` ({{FETCH}}) see only the final response when
 following redirects automatically. With `redirect: "manual"`, the redirect
 response is opaque. Neither mode exposes fields on the redirect to script.
 
-A problem detail qualifies the response's status code ({{Section 1 of PROBLEM-DETAIL}},
-{{Section 1 of PROBLEM-HEADER}}). Chained proxies cannot each add a separate
-problem to the same `Problem-Details` dictionary.
+A problem detail qualifies the response's status code ({{Section 1 of PROBLEM-DETAIL}}). Multiple hops on the response path cannot each add a separate
+problem to the same "problem detail".
 
-Responses carrying "Challenge Required" must include
-`Cache-Control: no-store` ({{Section 5.2.2.5 of RFC9111}}) to prevent caches
+Responses carrying "Challenge Required" MUST include
+`Cache-Control: no-store` ({{Section 5.2.2.5 of HTTP-CACHE}}) to prevent caches
 from reusing a client's challenge for another request.
 
 Even without `instance` or automatic replay, this problem detail is useful on
 its own. Clients know the request was not applied, and tooling can distinguish
 challenges from permanent errors.
 
-# Signalling Challenge Resolution with `Problem-Resolved`
+# `Problem-Resolved` to Signal Challenge Resolution {#problem-resolved}
 
-`Problem-Resolved: "<instance>", ...` is a Structured Field List of Strings
-({{Section 3 of RFC9651}}) that an origin sends to signal that one or more
-challenges identified by `instance` have been resolved.
+The `Problem-Resolved` response header field indicates that one or more
+challenges have been resolved. Its value is a List of Strings, where each String
+matches the `instance` of an earlier "Challenge Required" problem detail
+({{problem-detail}}). Each `instance` MUST be an `absolute-URI` or an
+`absolute-path` ({{Section 4.1 of HTTP}}).
 
-The optional `instance` member identifies a particular challenge
-({{Section 3.1.5 of PROBLEM-DETAIL}}). It need not be dereferenceable. For example,
-if a client has two challenges pending across tabs, a successful response to
-`/verify` alone does not tell it which challenge was resolved. Repeating the
-`instance` in `Problem-Resolved` does.
+An origin MUST NOT reuse an `instance` across distinct concurrent challenges
+and MUST send it unchanged in `Problem-Resolved`. A client that processes
+`Problem-Resolved` MUST ignore non-String items and MUST compare decoded
+values as exact strings without URI normalization. It MUST ignore signals
+from any origin other than the one that issued the challenge
+({{Section 4.3.1 of HTTP}}), even after a redirect.
 
-`Problem-Resolved` only signals that a particular challenge has been resolved.
-It neither instructs the client to retry nor guarantees that a subsequent
-request will succeed. {{replay}} discusses optional request replay.
+Responses carrying `Problem-Resolved` MUST include `Cache-Control: no-store`
+to prevent caches from reusing a stale resolution signal. For example,
+204 (No Content) is heuristically cacheable ({{Section 15.1 of HTTP}}).
 
-An origin that signals resolution must use an absolute URI or an absolute
-path for `instance` and repeat that value unchanged in `Problem-Resolved`.
-The client compares the strings exactly. It must ignore signals from any
-origin other than the one that issued the challenge
-({{Section 4.3.1 of RFC9110}}), even after a redirect.
-
-Responses carrying `Problem-Resolved` must also include
-`Cache-Control: no-store`. Otherwise, a cache could reuse a stale resolution
-signal. For example, 204 (No Content) is heuristically cacheable
-({{Section 15.1 of RFC9110}}).
+`Problem-Resolved` does not instruct the client to retry or guarantee that
+a subsequent request will succeed. {{replay}} discusses optional request
+replay.
 
 ## Same-Origin Example Without Replay
 
@@ -254,35 +296,46 @@ state.
 2. Passing the instance around
    - For the site, alice.example could send the instance ID to bob.example, which
      would return it within `Problem-Resolved`. Redirects during the challenge
-     flow are allowed, but the instance must be bound to the challenged origin
-     ({{Section 4.3.1 of RFC9110}}) and possibly more. That binding does not
-     follow redirects, and clients must ignore `Problem-Resolved` values from
-     other origins.
-   - For the client, there is no advantage.
+     flow are allowed, but the instance is bound to the challenged origin
+     ({{Section 4.3.1 of HTTP}}) and possibly more. That binding does not
+     follow redirects, and clients ignore `Problem-Resolved` values from other
+     origins ({{problem-resolved}}).
 3. False "not applied" signals
-   - An origin must not emit "Challenge Required" if the request might have
-     been partially or fully applied, or clients could double-apply a
-     non-idempotent request.
+   - As required in {{problem-detail}}, an origin does not emit "Challenge
+     Required" if the request might have been partially or fully applied, or
+     clients could double-apply a non-idempotent request.
 4. Re-evaluating subsequent and replayed requests
    - `Problem-Resolved` does not authorize a specific request payload or
-     guarantee that a subsequent request will succeed. Origins should not
-     implicitly trust a replayed request. Normal WAF, authorization, and
-     security checks still apply in case a client replays a different request.
-5. Caching and single-use enforcement
+     guarantee that a subsequent request will succeed. Receipt of
+     `Problem-Resolved` does not exempt subsequent requests from the origin's
+     normal WAF, authorization, and security checks.
+5. Caching is not a security boundary
    - Sending `Cache-Control: no-store` prevents compliant caches from storing
      or sharing challenge responses and resolution signals, but it is not a
-     security boundary. Origins must enforce single-use consumption, challenge
-     expiry, and per-client validation server-side.
+     security boundary. Origins MUST enforce the validity, expiration,
+     client-binding, and replay-protection requirements of their chosen
+     challenge mechanism independently of HTTP caching directives and
+     `Problem-Resolved`.
 
 # Privacy Considerations
 
-1. Tracking across requests through a new mechanism (yay)
-   - As an origin, I provide an instance ID at time t = 0 while storing the
-     original request. At time t = 1, I send a Problem-Resolved. If the client
-     is able to provide the request, I know it's the same client. That's the
-     point of a challenge though.
-   - Pending instances should be partitioned like other site state and cleared
-     when cookies or site data are cleared.
+1. Correlation via `instance` identifiers
+   - An `instance` identifier links a challenged request to a subsequent
+     `Problem-Resolved` response. If processing a matching `Problem-Resolved`
+     value causes observable client behaviour, an origin might infer that the
+     client retained state from an earlier challenge. Even without request
+     replay, predictable or long-lived `instance` values could be misused to
+     correlate client activity beyond the scope of a single challenge.
+   - Origins SHOULD NOT embed persistent user identifiers in `instance` values
+     or reuse them across unrelated sessions.
+2. Lifetime, partitioning, and clearing
+   - Clients that retain pending `instance` state SHOULD keep it short-lived,
+     discarding entries once resolved, superseded, or expired.
+   - Clients SHOULD partition pending `instance` state along the same
+     boundaries as other site state (for example, top-level site storage
+     partitioning in browsers) so that embedded origins cannot correlate
+     activity across sites, and SHOULD clear pending `instance` state when
+     cookies or site data are cleared.
 
 # IANA Considerations {#iana}
 
@@ -301,7 +354,7 @@ in the HTTP Field Name Registry.
 > TODO: Who retries the request? If the user or application resubmits a
 > POST, how does the browser know to discard its buffered copy?
 
-> **Editor's note:** There is a weird imbalance here. The client has sent a
+> **Editor's note (bis):** There is a weird imbalance here. The client has sent a
 > POST and may have discarded the form data. At the same time, the origin does
 > not want to keep the request while the user solves the challenge. Moving
 > buffering to the client avoids origin-side workarounds, though recomputing
@@ -312,13 +365,13 @@ request content until it receives the response. If the origin sends
 "Challenge Required" with an `instance`, the client can buffer the request
 keyed by the challenged origin and `instance`.
 
-The client may replay the request only if a `Problem-Resolved` value matches
+The client can replay the request only if a `Problem-Resolved` value matches
 exactly one pending request, the entry is still valid, and local policy
-permits retry. The client must remove the entry as part of matching it,
+permits retry. The client needs to remove the entry as part of matching it,
 before sending the retry. This prevents a second signal from triggering
 another replay.
 
-Clients should discard buffered requests after 10 minutes, limit their
+Clients ought to discard buffered requests after 10 minutes, limit their
 size, cap pending instances per origin, and cap replay attempts to avoid
 loops and memory exhaustion.
 
@@ -328,7 +381,7 @@ loops and memory exhaustion.
 > How browsers should attach updated cookies to a buffered request is an open
 > question.
 
-The example below uses 303 (See Other) ({{Section 15.4.4 of RFC9110}}) to
+The example below uses 303 (See Other) ({{Section 15.4.4 of HTTP}}) to
 redirect the client to a challenge provider and back. As in {{problem-detail}},
 the client needs access to intermediate responses to see both fields.
 
@@ -400,19 +453,15 @@ RFC Editor: Please remove this section prior to publication.
 
 draft-authors-httpbis-challenge-problem-detail-02
 
-* Moving PROBLEM-HEADER to normative, and rename references to RFC9457 as
-  PROBLEM-DETAIL for readability.
-* Explain relationship to HTTP authentication (401, `WWW-Authenticate`, and
-  Privacy Pass).
-* Reframe Section 3 around signalling challenge resolution with
-  `Problem-Resolved`, move replay guidance to an appendix, and add a
-  same-origin GET -> 403 -> 204 example without replay.
-* Clarify intermediate redirect visibility, `fetch()` limitations including
-  opaque manual redirects, and use 303 in Figure 1 where POST to GET
-  conversion is intended.
-* Strengthen `Cache-Control: no-store`, non-application, and origin-binding
-  requirements, and distinguish HTTP caching from origin-side single-use
-  enforcement.
+* Move `PROBLEM-HEADER` to normative, adopt BCP 14 keywords, and rename
+  RFC references to readable names.
+* Add an overview diagram in Section 1 and explain the relationship to HTTP
+  authentication (401, `WWW-Authenticate`, Privacy Pass).
+* Reframe Section 3 around `Problem-Resolved` with a same-origin example,
+  require concurrent `instance` uniqueness, and move optional replay to
+  Appendix A (using 303 in Figure 2).
+* Clarify redirect visibility and `fetch()` limitations.
+* Tighten `Cache-Control: no-store` and Security/Privacy Considerations.
 
 draft-authors-httpbis-challenge-problem-detail-01
 
