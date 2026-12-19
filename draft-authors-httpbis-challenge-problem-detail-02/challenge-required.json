@@ -1,0 +1,6 @@
+{
+  "type": "https://thibmeu.github.io/draft-authors-httpbis-challenge-problem-detail/challenge-required.json",
+  "title": "Challenge Required",
+  "detail": "The origin requires the client to complete an interactive or automated challenge before processing the request. The request was not applied and can be safely retried after challenge completion.",
+  "reference": "https://thibmeu.github.io/draft-authors-httpbis-challenge-problem-detail/draft-authors-httpbis-challenge-problem-detail.html"
+}
